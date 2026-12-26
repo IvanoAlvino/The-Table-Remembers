@@ -150,3 +150,14 @@ export function byPlayerCount(plays: Play[], scores: Score[]) {
       };
     });
 }
+
+/** The board field lists several boards with this separator. */
+export const boardSeparator = /\s*／\s*/;
+/** Every board and variant of a play, one by one. */
+export const partsOf = (p: Play) => [
+  ...new Set(
+    [...(p.board?.split(boardSeparator) ?? []), p.variant ?? ""]
+      .map((v) => v.trim())
+      .filter(Boolean),
+  ),
+];

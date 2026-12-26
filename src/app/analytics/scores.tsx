@@ -6,6 +6,8 @@ import {
   scoreSummary,
   scoring,
   type Score,
+  boardSeparator,
+  partsOf,
 } from "@/domain/scores";
 import { groupBy } from "@/domain/contests";
 import { byFrequency, type Play, type SheetRow } from "@/domain/preview";
@@ -61,16 +63,6 @@ const distinct = (values: (string | undefined)[]) =>
   [...new Set(values.flatMap((v) => (v ? [v] : [])))].sort((a, b) =>
     a.localeCompare(b, "en", { numeric: true }),
   );
-/** The board field lists several boards with this separator. */
-const boardSeparator = /\s*／\s*/;
-/** Every board and variant of a play, one by one. */
-const partsOf = (p: Play) => [
-  ...new Set(
-    [...(p.board?.split(boardSeparator) ?? []), p.variant ?? ""]
-      .map((v) => v.trim())
-      .filter(Boolean),
-  ),
-];
 const partPrefix = "part:";
 
 /**

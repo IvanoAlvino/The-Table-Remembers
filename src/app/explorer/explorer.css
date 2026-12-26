@@ -930,6 +930,30 @@ h1:focus {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* The boards and the variant of a play, directly below the game name. */
+.play-boards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 10px;
+}
+.play-boards li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 5px 12px 5px 10px;
+  border-radius: 10px;
+  background: var(--active);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.play-boards svg {
+  flex: none;
+  color: var(--accent);
+}
 /* The notes of a play stand out, directly below the header. */
 .explorer .play-card > .play-notes {
   background: color-mix(in srgb, var(--accent) 10%, var(--surface));

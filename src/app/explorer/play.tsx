@@ -4,6 +4,7 @@ import { PlayerName } from "../avatar";
 import {
   ImageOff,
   MapPin,
+  Map as BoardIcon,
   CalendarDays,
   Clock3,
   NotebookPen,
@@ -11,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { timestamp } from "@/domain/workspace";
+import { partsOf } from "@/domain/scores";
 import { assignCells } from "@/domain/explorer";
 import type { Play, PlayExtras, Standing } from "@/domain/preview";
 import { Art } from "../art";
@@ -355,6 +357,7 @@ export function PlayDetails({
 }) {
   const [showRatings, setShowRatings] = useState(false);
   const { prefs, open } = useExplorer();
+  const boards = partsOf(play);
   const copy = play.game.copies?.find((c) => c.uuid === play.copyUuid);
   const results: Standing[] =
     play.results ??
@@ -390,6 +393,16 @@ export function PlayDetails({
           <h2>
             <LinkTo kind="games" item={play.game} />
           </h2>
+          {!!boards.length && (
+            <ul className="play-boards" aria-label="Board and variant">
+              {boards.map((b) => (
+                <li key={b}>
+                  <BoardIcon size={16} aria-hidden />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="facts">
             <span>
               <CalendarDays />
@@ -413,7 +426,6 @@ export function PlayDetails({
               play.ignored ? "Ignored play" : "",
               play.coop ? "Cooperative" : "",
               play.teams ? "Team play" : "",
-              play.board,
               !copy && "No linked copy",
             ]
               .filter(Boolean)
