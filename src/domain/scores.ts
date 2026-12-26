@@ -153,21 +153,28 @@ export function byPlayerCount(plays: Play[], scores: Score[]) {
 
 /** The board field lists several boards with this separator. */
 export const boardSeparator = /\s*／\s*/;
+/**
+ * The variant of a play, when it says something. The template of the standard
+ * game often has the name of the game as its variant, and some templates have
+ * only an ID.
+ */
+export function variantOf(p: Play) {
+  const name = p.variantName?.trim();
+  return name && name.toLowerCase() !== p.game.name.trim().toLowerCase()
+    ? name
+    : undefined;
+}
 /** Every board and variant of a play, one by one. */
 export const partsOf = (p: Play) => [
   ...new Set(
-    [...(p.board?.split(boardSeparator) ?? []), p.variant ?? ""]
+    [...(p.board?.split(boardSeparator) ?? []), variantOf(p) ?? ""]
       .map((v) => v.trim())
       .filter(Boolean),
   ),
 ];
-/**
- * The boards and the variant to show for a play. The template of the standard
- * game often has the name of the game as its variant: that says nothing.
- */
-export function boardLabels(p: Play) {
-  const plain = (v?: string) => v?.trim().toLowerCase();
-  const variant =
-    plain(p.variantName) === plain(p.game.name) ? undefined : p.variantName;
-  return partsOf({ ...p, variant });
-}
+/** At least one value is in some of the plays and not in the others. */
+export const divides = (
+  plays: Play[],
+  values: string[],
+  of: (p: Play) => (string | undefined)[],
+) => values.some((v) => plays.some((p) => !of(p).includes(v)));

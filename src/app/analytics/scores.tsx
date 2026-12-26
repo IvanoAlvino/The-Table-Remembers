@@ -7,7 +7,9 @@ import {
   scoring,
   type Score,
   boardSeparator,
+  divides,
   partsOf,
+  variantOf,
 } from "@/domain/scores";
 import { groupBy } from "@/domain/contests";
 import { byFrequency, type Play, type SheetRow } from "@/domain/preview";
@@ -77,8 +79,11 @@ export function useScoreScope(plays: Play[]) {
   );
   const boards = distinct(plays.map((p) => p.board)),
     parts = distinct(plays.flatMap(partsOf)),
-    variants = distinct(plays.map((p) => p.variant)),
+    variants = distinct(plays.map(variantOf)),
     expansions = byFrequency(plays, (p) => p.expansions ?? []);
+  // One variant is a choice too, when other plays are the standard game.
+  const byBoard = boards.length > 1 || divides(plays, parts, partsOf),
+    byVariant = divides(plays, variants, (p) => [variantOf(p)]);
   // A choice from another game does not apply to this game.
   const count = counts.find((n) => n === view.scorePlayers),
     board = [...boards, ...parts.map((b) => partPrefix + b)].find(
@@ -95,7 +100,7 @@ export function useScoreScope(plays: Play[]) {
         (board.startsWith(partPrefix)
           ? partsOf(p).includes(board.slice(partPrefix.length))
           : p.board === board)) &&
-      (!variant || p.variant === variant) &&
+      (!variant || variantOf(p) === variant) &&
       (!expansion || p.expansions?.some((g) => g.id === expansion.id)),
   );
   const scoped = others.filter(
@@ -108,6 +113,8 @@ export function useScoreScope(plays: Play[]) {
     parts,
     variants,
     expansions,
+    byBoard,
+    byVariant,
     count,
     board,
     variant,
@@ -118,9 +125,8 @@ export function useScoreScope(plays: Play[]) {
     /** There is something to select. */
     bar:
       counts.length > 1 ||
-      boards.length > 1 ||
-      parts.length > 1 ||
-      variants.length > 1 ||
+      byBoard ||
+      byVariant ||
       expansions.length > 0,
     setCount: (n?: number) => update({ scorePlayers: n }),
     clear: () =>
@@ -138,6 +144,7 @@ export function ScoreFilters({ scope }: { scope: ScoreScope }) {
   const { update } = useExplorer();
   const { plays, counts, boards, parts, variants, expansions, scoped } = scope;
   const { count, board, variant, expansion, filtered } = scope;
+  const { byBoard, byVariant } = scope;
   if (!scope.bar) return null;
   return (
     <article className="score-filters">
@@ -153,7 +160,7 @@ export function ScoreFilters({ scope }: { scope: ScoreScope }) {
             />
           </div>
         )}
-        {(boards.length > 1 || parts.length > 1) && (
+        {byBoard && (
           <TableSelect
             label="Board"
             value={board ?? ""}
@@ -181,7 +188,7 @@ export function ScoreFilters({ scope }: { scope: ScoreScope }) {
             ]}
           />
         )}
-        {variants.length > 1 && (
+        {byVariant && (
           <TableSelect
             label="Variant"
             value={variant ?? ""}
@@ -193,7 +200,7 @@ export function ScoreFilters({ scope }: { scope: ScoreScope }) {
                 choices: variants.map((v) => ({
                   value: v,
                   label: v,
-                  plays: plays.filter((p) => p.variant === v),
+                  plays: plays.filter((p) => variantOf(p) === v),
                 })),
               },
             ]}

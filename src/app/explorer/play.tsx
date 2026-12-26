@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { timestamp } from "@/domain/workspace";
-import { boardLabels } from "@/domain/scores";
+import { partsOf } from "@/domain/scores";
 import { assignCells } from "@/domain/explorer";
 import type { Play, PlayExtras, Standing } from "@/domain/preview";
 import { Art } from "../art";
@@ -357,7 +357,7 @@ export function PlayDetails({
 }) {
   const [showRatings, setShowRatings] = useState(false);
   const { prefs, open } = useExplorer();
-  const boards = boardLabels(play);
+  const boards = partsOf(play);
   const copy = play.game.copies?.find((c) => c.uuid === play.copyUuid);
   const results: Standing[] =
     play.results ??
