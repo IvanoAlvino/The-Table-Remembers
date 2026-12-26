@@ -161,3 +161,13 @@ export const partsOf = (p: Play) => [
       .filter(Boolean),
   ),
 ];
+/**
+ * The boards and the variant to show for a play. The template of the standard
+ * game often has the name of the game as its variant: that says nothing.
+ */
+export function boardLabels(p: Play) {
+  const plain = (v?: string) => v?.trim().toLowerCase();
+  const variant =
+    plain(p.variantName) === plain(p.game.name) ? undefined : p.variantName;
+  return partsOf({ ...p, variant });
+}

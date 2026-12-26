@@ -135,6 +135,8 @@ export type Play = {
   manualWinner?: boolean;
   scoring?: string;
   variant?: string;
+  /** The variant only when the template has a name for it, not an ID. */
+  variantName?: string;
   template?: string;
   sheetVersion?: string;
   scoreType?: string;

@@ -248,6 +248,7 @@ export function explore(
       sheetVersion: label(t?.version),
       scoreType: label(t?.scoreType),
       variant: label(t?.variantLabel) ?? label(t?.variantId),
+      variantName: label(t?.variantLabel),
       template:
         t &&
         fingerprint(
