@@ -1,11 +1,12 @@
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { PlayerName } from "../avatar";
 import {
   ImageOff,
   MapPin,
   CalendarDays,
   Clock3,
+  NotebookPen,
   Trophy,
   X,
 } from "lucide-react";
@@ -77,7 +78,7 @@ function RoleChip({ label, tone }: { label: string; tone?: number }) {
   return (
     <span className={"team-chip tone-" + tone}>
       <i aria-hidden />
-      {label}
+      <span>{label}</span>
     </span>
   );
 }
@@ -95,7 +96,7 @@ function TeamChip({ team, compact }: { team: Team; compact?: boolean }) {
       }
     >
       <i aria-hidden />
-      {team.name}
+      <span>{team.name}</span>
       {!compact && team.name !== team.number && <small>{team.number}</small>}
     </span>
   );
@@ -246,8 +247,6 @@ function Breakdown({
         </article>
       )}
       <article>
-        <h2>Notes</h2>
-        <p className="notes">{data.notes || "No notes recorded."}</p>
         <div className="photo-state">
           <ImageOff size={17} />
           {data.photoCount === 0
@@ -265,7 +264,16 @@ function Breakdown({
   );
 }
 
-function ExtraDetails({ play, results }: { play: Play; results: Standing[] }) {
+/** The notes, then the children, then the score sheet and the photo line. */
+function ExtraDetails({
+  play,
+  results,
+  children,
+}: {
+  play: Play;
+  results: Standing[];
+  children: ReactNode;
+}) {
   const { revision } = useExplorer();
   const [details, setDetails] = useState(play.extras);
   const [error, setError] = useState("");
@@ -296,30 +304,45 @@ function ExtraDetails({ play, results }: { play: Play; results: Standing[] }) {
     void load();
     return () => controller.abort();
   }, [revision, play.uuid, attempt]);
-  if (error)
-    return (
-      <article role="alert">
-        {error}{" "}
-        {error.includes("Reload") ? (
-          <a className="link" href="/?fresh">
-            Reload
-          </a>
-        ) : (
-          <button
-            className="link"
-            onClick={() => {
-              setError("");
-              setAttempt(attempt + 1);
-            }}
-          >
-            Retry
-          </button>
-        )}
-      </article>
-    );
-  if (!details && revision)
-    return <article role="status">Loading score sheet and notes…</article>;
-  return <Breakdown data={details ?? {}} results={results} />;
+  const notes = details?.notes?.trim();
+  return (
+    <>
+      {notes && (
+        <article className="play-notes">
+          <h2>
+            <NotebookPen size={18} aria-hidden />
+            Notes
+          </h2>
+          <p className="notes">{notes}</p>
+        </article>
+      )}
+      {children}
+      {error ? (
+        <article role="alert">
+          {error}{" "}
+          {error.includes("Reload") ? (
+            <a className="link" href="/?fresh">
+              Reload
+            </a>
+          ) : (
+            <button
+              className="link"
+              onClick={() => {
+                setError("");
+                setAttempt(attempt + 1);
+              }}
+            >
+              Retry
+            </button>
+          )}
+        </article>
+      ) : !details && revision ? (
+        <article role="status">Loading score sheet and notes…</article>
+      ) : (
+        <Breakdown data={details ?? {}} results={results} />
+      )}
+    </>
+  );
 }
 
 export function PlayDetails({
@@ -417,114 +440,115 @@ export function PlayDetails({
           )}
         </div>
       </article>
-      <article>
-        <h2>Standings</h2>
-        {!results.length ? (
-          <p>No participants recorded.</p>
-        ) : (
-          <div
-            className="table-box standings"
-            role="region"
-            aria-label="Standings"
-            tabIndex={0}
-          >
-            <table>
-              <thead>
-                <tr>
-                  {/* Facts first, then the labels that describe a participant. */}
-                  {[
-                    "Participant",
-                    "Score",
-                    "Winner",
-                    ...(teams.length ? ["Team"] : []),
-                    ...(roles ? ["Role"] : []),
-                  ].map((t) => (
-                    <th key={t}>{t}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {ordered.map((r) => {
-                  const team = teamOf.get(r.position);
-                  return (
-                    <tr
-                      key={r.position}
-                      className={r.winner ? "winner-row" : undefined}
-                    >
-                      <th>
-                        {r.npc ? (
-                          r.player.name + " · NPC"
-                        ) : (
-                          <LinkTo kind="players" item={r.player} />
-                        )}
-                        <small>
-                          {[
-                            r.starting ? "Started" : "",
-                            r.first ? "First play" : "",
-                          ]
-                            .filter(Boolean)
-                            .join(" · ")}
-                        </small>
-                      </th>
-                      <td className="score">{r.score ?? "—"}</td>
-                      <td>
-                        {r.winner === undefined ? (
-                          <span className="muted">—</span>
-                        ) : r.winner ? (
-                          <span className="winner-badge">
-                            <Trophy size={14} aria-hidden />
-                            Winner
-                          </span>
-                        ) : (
-                          <span className="muted">No</span>
-                        )}
-                      </td>
-                      {teams.length > 0 && (
-                        <td>
-                          {team ? (
-                            <TeamChip team={team} />
-                          ) : (
-                            <span className="muted">—</span>
-                          )}
-                        </td>
-                      )}
-                      {roles && (
-                        <td>
-                          {roleOf(r, team) ? (
-                            <RoleChip
-                              label={roleOf(r, team)}
-                              tone={
-                                teams.length
-                                  ? undefined
-                                  : playerTone(results, r)
-                              }
-                            />
-                          ) : (
-                            <span className="muted">—</span>
-                          )}
-                        </td>
-                      )}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </article>
-      {!play.ignored && !play.coop && (
+      <ExtraDetails key={play.uuid} play={play} results={results}>
         <article>
-          <button
-            className="link"
-            aria-expanded={showRatings}
-            onClick={() => setShowRatings(!showRatings)}
-          >
-            {showRatings ? "Hide rating changes" : "Show rating changes"}
-          </button>
-          {showRatings && <Changes play={play} />}
+          <h2>Standings</h2>
+          {!results.length ? (
+            <p>No participants recorded.</p>
+          ) : (
+            <div
+              className="table-box standings"
+              role="region"
+              aria-label="Standings"
+              tabIndex={0}
+            >
+              <table>
+                <thead>
+                  <tr>
+                    {/* Facts first, then the labels that describe a participant. */}
+                    {[
+                      "Participant",
+                      "Score",
+                      "Winner",
+                      ...(teams.length ? ["Team"] : []),
+                      ...(roles ? ["Role"] : []),
+                    ].map((t) => (
+                      <th key={t}>{t}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {ordered.map((r) => {
+                    const team = teamOf.get(r.position);
+                    return (
+                      <tr
+                        key={r.position}
+                        className={r.winner ? "winner-row" : undefined}
+                      >
+                        <th>
+                          {r.npc ? (
+                            r.player.name + " · NPC"
+                          ) : (
+                            <LinkTo kind="players" item={r.player} />
+                          )}
+                          <small>
+                            {[
+                              r.starting ? "Started" : "",
+                              r.first ? "First play" : "",
+                            ]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </small>
+                        </th>
+                        <td className="score">{r.score ?? "—"}</td>
+                        <td>
+                          {r.winner === undefined ? (
+                            <span className="muted">—</span>
+                          ) : r.winner ? (
+                            <span className="winner-badge">
+                              <Trophy size={14} aria-hidden />
+                              Winner
+                            </span>
+                          ) : (
+                            <span className="muted">No</span>
+                          )}
+                        </td>
+                        {teams.length > 0 && (
+                          <td>
+                            {team ? (
+                              <TeamChip team={team} />
+                            ) : (
+                              <span className="muted">—</span>
+                            )}
+                          </td>
+                        )}
+                        {roles && (
+                          <td>
+                            {roleOf(r, team) ? (
+                              <RoleChip
+                                label={roleOf(r, team)}
+                                tone={
+                                  teams.length
+                                    ? undefined
+                                    : playerTone(results, r)
+                                }
+                              />
+                            ) : (
+                              <span className="muted">—</span>
+                            )}
+                          </td>
+                        )}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </article>
-      )}
-      <ExtraDetails key={play.uuid} play={play} results={results} />
+        {!play.ignored && !play.coop && (
+          <article>
+            <button
+              className="link"
+              aria-expanded={showRatings}
+              onClick={() => setShowRatings(!showRatings)}
+            >
+              {showRatings ? "Hide rating changes" : "Show rating changes"}
+            </button>
+            {showRatings && <Changes play={play} />}
+          </article>
+        )}
+      </ExtraDetails>
     </div>
   );
 }

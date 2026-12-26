@@ -150,14 +150,16 @@ export function ScoreFilters({ scope }: { scope: ScoreScope }) {
   return (
     <article className="score-filters">
       <div className="toolbar">
-        {counts.length > 1 && <span className="filter-label">Players</span>}
         {counts.length > 1 && (
-          <Switch
-            name="Number of players"
-            options={["All", ...counts.map(String)]}
-            selected={count === undefined ? "All" : String(count)}
-            set={(v) => scope.setCount(v === "All" ? undefined : Number(v))}
-          />
+          <div className="filter-players">
+            <span className="filter-label">Players</span>
+            <Switch
+              name="Number of players"
+              options={["All", ...counts.map(String)]}
+              selected={count === undefined ? "All" : String(count)}
+              set={(v) => scope.setCount(v === "All" ? undefined : Number(v))}
+            />
+          </div>
         )}
         {(boards.length > 1 || parts.length > 1) && (
           <TableSelect

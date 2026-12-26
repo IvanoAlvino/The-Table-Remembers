@@ -43,6 +43,8 @@ A dense, calm analytics workspace on the desktop, and an app for one thumb on th
 
 ## Details
 
+- The notes of a play show directly below its header.
+- A long name wraps. It never goes over a value.
 - Show whole covers, without cropping. Without a cover, show the generated art.
 - A block without data does not show on a game page.
 - An empty state says why it is empty and gives the next action, such as "clear filters".

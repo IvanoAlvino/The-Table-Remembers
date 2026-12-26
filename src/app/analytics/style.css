@@ -119,8 +119,14 @@
 .analytics .score-filters .toolbar {
   margin-bottom: 0;
 }
-.analytics .filter-label {
+.filter-label {
   color: var(--muted);
+}
+.filter-players {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
 }
 .score-bars {
   display: grid;
@@ -586,5 +592,60 @@
   }
   .overview .o-share li button {
     min-height: 44px;
+  }
+}
+
+/* Phone: the score filters of a game. The players have a line, then the
+   selects, two on a line, with the label above the value. */
+@media (max-width: 760px) {
+  .shell .score-filters .toolbar {
+    gap: 8px;
+    margin-bottom: 0;
+  }
+  .score-filters .filter-players {
+    flex: 1 0 100%;
+  }
+  .shell .score-filters .filter-players .tabs {
+    flex: 1;
+    min-width: 0;
+  }
+  .shell .score-filters .filter-players .tabs button {
+    flex: 1 0 auto;
+    min-width: 36px;
+    justify-content: center;
+    padding-inline: 6px;
+  }
+  .score-filters .table-select {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+  }
+  .score-filters .table-select-button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 6px;
+    width: 100%;
+    min-height: 52px;
+    padding-block: 6px;
+    text-align: left;
+  }
+  .score-filters .table-select-button > span {
+    font-size: 12px;
+  }
+  .score-filters .table-select-button > strong {
+    grid-row: 2;
+    grid-column: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  .score-filters .table-select-button > svg {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+  }
+  .shell .score-filters .toolbar > p {
+    flex: 1 0 100%;
+    margin: 0;
   }
 }
