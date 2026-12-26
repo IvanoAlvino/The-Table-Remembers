@@ -161,7 +161,6 @@ function Breakdown({
       {!!rows?.some((r) => r.cells.some((c) => c.value !== null)) && (
         <article>
           <h2>Score sheet</h2>
-          {data.variant && <p>{data.variant}</p>}
           {
             <div
               className="table-box score-sheet"
