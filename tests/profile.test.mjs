@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { yearRows, directoryRows, players } from "../src/domain/profile.ts";
+import {
+  gameRows,
+  totalWithCoop,
+  yearRows,
+  directoryRows,
+  players,
+} from "../src/domain/profile.ts";
 
 const red = { id: 1, name: "Red" },
   blue = { id: 2, name: "Blue" },
@@ -72,4 +78,50 @@ test("directory rows of locations have no win rate", () => {
   assert.equal(row.plays.length, 4);
   assert.equal(row.people, 2);
   assert.equal(row.result, undefined);
+});
+
+test("a cooperative game shows the wins of the party in the row of the game", () => {
+  const me = { id: 1, name: "Me" };
+  const friend = { id: 2, name: "Friend" };
+  const make = (id, coop, flags, players = [me, friend]) => ({
+    game: { id, name: "Game " + id, cooperative: coop },
+    coop,
+    date: "2026-12-20",
+    minutes: 60,
+    players,
+    winners: [],
+    results: players.map((player, i) => ({ player, winner: flags[i] })),
+  });
+  const rows = gameRows(
+    [
+      make(1, true, [true, true]),
+      make(1, true, [true], [me]),
+      make(1, true, [false, false]),
+      make(1, true, [undefined, undefined]),
+      make(2, false, [true, false]),
+      make(2, false, [false, true]),
+      make(3, true, [undefined, undefined]),
+    ],
+    me,
+  );
+  assert.deepEqual(
+    rows.map((r) => [
+      r.game.id,
+      r.plays.length,
+      r.result?.wins,
+      r.result?.rate,
+    ]),
+    [
+      [1, 4, 2, 2 / 3],
+      [2, 2, 1, 1 / 2],
+      [3, 1, undefined, undefined],
+    ],
+  );
+  assert.equal(rows[0].result.adjusted, undefined);
+  const party = make(1, true, [true, true]);
+  assert.deepEqual(totalWithCoop([party], { wins: 1, resolved: 2 }), {
+    wins: 2,
+    rate: 2 / 3,
+  });
+  assert.equal(totalWithCoop([], { wins: 1, resolved: 2 }), undefined);
 });

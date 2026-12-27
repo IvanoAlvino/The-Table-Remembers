@@ -133,6 +133,21 @@
   padding-top: 9px;
   border-top: 1px solid var(--border);
 }
+.coop-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.coop-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand);
+}
 .baseline:enabled:hover {
   text-decoration: underline;
 }

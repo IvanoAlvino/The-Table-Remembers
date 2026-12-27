@@ -36,7 +36,14 @@ const Trend = dynamic(() => import("../trend"), {
   ),
 });
 const icons = metricIcons;
-type TileProps = { widget: Widget; population: Population; board: BoardProps };
+type TileProps = {
+  widget: Widget;
+  population: Population;
+  board: BoardProps;
+  /** The layout cannot be saved now. */
+  locked: boolean;
+  setCoop: (coop: boolean) => void;
+};
 function valueText(key: Metric, n: number | null, p: Preferences) {
   if (n === null) return "—";
   const display = (v: number) => numberText(Math.round(v * 10) / 10, p);
@@ -67,6 +74,8 @@ function Figure({
   widget: w,
   population: s,
   board,
+  locked,
+  setCoop,
   keyName: k,
 }: TileProps & { keyName: Metric }) {
   const { prefs } = board;
@@ -123,6 +132,17 @@ function Figure({
         >
           {figure}
         </button>
+      )}
+      {k === "winRate" && board.library.me && (
+        <label className="coop-toggle">
+          <input
+            type="checkbox"
+            checked={!!w.coop}
+            disabled={locked}
+            onChange={(e) => setCoop(e.target.checked)}
+          />
+          Count co-op plays
+        </label>
       )}
       {k === "winRate" && value !== null && (
         <button

@@ -136,6 +136,8 @@ const widgetSchema = z.strictObject({
   hidden: z.boolean(),
   limit: z.int().min(1).max(12),
   pin: filtersSchema.optional(),
+  /** Only for the win rate: count cooperative plays too. */
+  coop: z.boolean().optional(),
 });
 const placements = (max: number) =>
   z

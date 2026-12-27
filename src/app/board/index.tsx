@@ -88,6 +88,7 @@ function population(
   filters: Filters,
   first: Set<Play>,
   comparison: Compare,
+  coop: boolean,
 ) {
   const { prefs, today, all, library } = props;
   const bounds = dateBounds(filters, today, prefs.weekStart);
@@ -107,7 +108,7 @@ function population(
     filters,
     bounds,
     rows,
-    metrics: measures(rows, library.me, first),
+    metrics: measures(rows, library.me, first, coop),
     series: series(rows, bounds),
     comparison,
     range,
@@ -117,7 +118,7 @@ function population(
       ? {
           bounds: prev,
           rows: previous,
-          metrics: measures(previous, library.me, first),
+          metrics: measures(previous, library.me, first, coop),
           series: series(previous, prev),
         }
       : undefined,
@@ -184,13 +185,25 @@ export function Board(props: BoardProps) {
   }
   const first = firstPlays(all, library.me);
   const cache = new Map<string, Population>();
-  function getPopulation(f: Filters) {
-    const key = JSON.stringify(f);
+  function getPopulation(f: Filters, coop = false) {
+    const key = coop + JSON.stringify(f);
     if (!cache.has(key))
-      cache.set(key, population(props, f, first, data.comparison));
+      cache.set(key, population(props, f, first, data.comparison, coop));
     return cache.get(key)!;
   }
   const current = getPopulation(filters);
+  const setCoop = (id: string, coop: boolean) =>
+    void save({
+      ...data,
+      layouts: data.layouts.map((l) =>
+        l.id === layout.id
+          ? {
+              ...l,
+              widgets: l.widgets.map((w) => (w.id === id ? { ...w, coop } : w)),
+            }
+          : l,
+      ),
+    });
   const { offline } = useOffline();
   const locked = saving || !state || (offline && scope !== "local");
   // All time has no dates to compare with, so the Compare control is hidden.
@@ -353,7 +366,16 @@ export function Board(props: BoardProps) {
                   </p>
                 </>
               ) : (
-                <Tile widget={w} population={getPopulation(f)} board={props} />
+                <Tile
+                  widget={w}
+                  population={getPopulation(
+                    f,
+                    w.kind === "winRate" && !!w.coop,
+                  )}
+                  board={props}
+                  locked={locked}
+                  setCoop={(coop) => setCoop(id, coop)}
+                />
               )}
             </article>
           );

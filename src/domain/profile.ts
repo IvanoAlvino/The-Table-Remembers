@@ -1,5 +1,12 @@
-import { contest, groupBy, individual, tally, type Tally } from "./contests.ts";
-import type { Play, Player } from "./preview";
+import {
+  contest,
+  cooperative,
+  groupBy,
+  individual,
+  tally,
+  type Tally,
+} from "./contests.ts";
+import type { Game, Play, Player } from "./preview";
 
 const sum = (plays: Play[]) => ({
   games: new Set(plays.map((p) => p.game.id)).size,
@@ -13,6 +20,48 @@ function record(plays: Play[], player: Player): Tally {
       (r) => r.member.player.id === player.id,
     ),
   );
+}
+
+export type GameRow = {
+  game: Game;
+  plays: Play[];
+  /** Nothing when no play has a counted result. */
+  result?: { wins: number; rate?: number; adjusted?: number };
+};
+/**
+ * One row for each game of the player, most plays first. A cooperative game
+ * has the result of the party, as on the game page. It has no adjusted wins,
+ * because there is no opponent to share the win with.
+ */
+export function gameRows(plays: Play[], player: Player): GameRow[] {
+  return [...groupBy(plays, (p) => p.game.id).values()]
+    .sort((a, b) => b.length - a.length)
+    .map((group) => {
+      const party = group.filter((p) => p.coop && !p.ignored);
+      if (party.length) {
+        const { wins, losses } = cooperative(party);
+        const decided = wins + losses;
+        return {
+          game: group[0].game,
+          plays: group,
+          result: decided ? { wins, rate: wins / decided } : undefined,
+        };
+      }
+      const result = record(group, player);
+      return {
+        game: group[0].game,
+        plays: group,
+        result: result.resolved ? result : undefined,
+      };
+    });
+}
+
+/** The total with the cooperative plays. Nothing without a known result. */
+export function totalWithCoop(plays: Play[], total: Tally): GameRow["result"] {
+  const { wins, losses } = cooperative(plays.filter((p) => p.coop));
+  if (!wins && !losses) return;
+  const all = total.wins + wins;
+  return { wins: all, rate: all / (total.resolved + wins + losses) };
 }
 
 export type YearRow = {
