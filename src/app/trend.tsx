@@ -64,9 +64,13 @@ export default function Trend({
       tooltip: {
         trigger: "axis",
         renderMode: "richText",
-        backgroundColor: "#20283d",
-        borderWidth: 0,
-        textStyle: { color: "#fff" },
+        backgroundColor: token("--surface", "#161c2c"),
+        borderColor: token("--border", "#2a3247"),
+        borderWidth: 1,
+        textStyle: {
+          color: token("--text", "#f4f6ff"),
+          fontFamily: "inherit",
+        },
         ...(compare && {
           formatter: (params: unknown) =>
             (

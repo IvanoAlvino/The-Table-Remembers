@@ -9,9 +9,9 @@
 /* The bars: phones, tablets and phones in landscape. */
 @media (max-width: 760px), (max-width: 1000px) and (pointer: coarse) {
   .shell {
-    --bar: calc(52px + env(safe-area-inset-top));
+    --bar: calc(56px + env(safe-area-inset-top));
     /* The space that the floating bar uses at the end of the page. */
-    --dock: calc(84px + env(safe-area-inset-bottom));
+    --dock: calc(88px + env(safe-area-inset-bottom));
     -webkit-tap-highlight-color: transparent;
   }
   .shell aside,
@@ -30,21 +30,21 @@
     z-index: 25;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     height: var(--bar);
     padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0
       max(16px, env(safe-area-inset-left));
-    background: color-mix(in srgb, var(--bg) 86%, transparent);
-    backdrop-filter: blur(16px) saturate(1.4);
+    background: var(--glass-float);
+    backdrop-filter: blur(24px) saturate(1.6);
   }
   .mobile-bar .logo {
     width: 28px;
     height: 28px;
   }
   .mobile-bar > button:first-child {
-    width: 44px;
-    height: 44px;
-    margin: 0 -8px 0 -12px;
+    width: 48px;
+    height: 48px;
+    margin: 0 -8px 0 -16px;
     flex: none;
   }
   .mobile-bar > strong {
@@ -53,7 +53,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 19px;
+    font-size: var(--text-lg);
+    line-height: var(--line-lg);
     font-weight: 650;
     letter-spacing: -0.5px;
   }
@@ -68,14 +69,15 @@
   }
   .context-pill {
     flex: none;
-    gap: 6px;
+    gap: 8px;
     max-width: 62%;
     min-height: 40px;
-    padding: 0 12px 0 14px;
+    padding: 0 16px 0 16px;
     border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface);
-    font-size: 13px;
+    border-radius: var(--radius-full);
+    background: var(--glass-control);
+    font-size: var(--text-sm);
+    line-height: var(--line-sm);
     font-weight: 600;
     white-space: nowrap;
   }
@@ -85,7 +87,7 @@
   }
   .context-pill b::before {
     content: "·";
-    margin-right: 6px;
+    margin-right: 8px;
     color: var(--muted);
   }
   .context-pill svg {
@@ -108,15 +110,10 @@
   }
   .shell .entity-header {
     display: block;
-    margin: 6px 0 14px;
-    text-align: center;
-  }
-  .shell .entity-header h1 {
-    font-size: 26px;
-    line-height: 1.15;
+    margin: 0;
   }
   .shell .chips.active-filters {
-    margin: 0 0 12px;
+    margin: 0 0 16px;
   }
 
   /* The floating bar. */
@@ -124,41 +121,44 @@
     position: fixed;
     z-index: 30;
     left: 50%;
-    bottom: calc(10px + env(safe-area-inset-bottom) * 0.7);
+    bottom: calc(8px + env(safe-area-inset-bottom) * 0.7);
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: center;
     width: min(440px, 100vw - 24px);
     height: 64px;
     margin: 0;
-    padding: 0 6px;
+    padding: 0 8px;
     translate: -50% 0;
     border: 1px solid var(--border);
-    border-radius: 22px;
-    background: color-mix(in srgb, var(--surface) 90%, transparent);
-    backdrop-filter: blur(20px) saturate(1.5);
-    box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+    border-radius: var(--radius-lg);
+    background: var(--glass-float);
+    backdrop-filter: blur(24px) saturate(1.6);
+    box-shadow:
+      inset 0 1px var(--glass-edge),
+      var(--shadow-2);
   }
   .tab-bar button {
     flex-direction: column;
-    gap: 3px;
-    height: 54px;
-    border-radius: 16px;
+    gap: 4px;
+    height: 56px;
+    border-radius: var(--radius-md);
     color: var(--muted);
-    font-size: 11px;
+    font-size: var(--text-xs);
+    line-height: var(--line-xs);
     font-weight: 600;
   }
   .tab-bar button svg {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
   }
   .tab-bar button[aria-current] {
     color: var(--accent);
   }
   .tab-bar .tab-search {
     justify-self: center;
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     color: var(--brand-ink);
     background: var(--brand);
@@ -179,9 +179,10 @@
 .more-pages button {
   flex-direction: column;
   min-height: 78px;
-  border-radius: 14px;
-  background: var(--bg);
-  font-size: 13px;
+  border-radius: var(--radius-md);
+  background: var(--well);
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
   font-weight: 550;
 }
 .more-pages svg {
@@ -192,13 +193,13 @@
   color: var(--accent);
 }
 .more-list {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 .more-list > button {
   width: 100%;
-  min-height: 54px;
+  min-height: 56px;
   justify-content: flex-start;
-  gap: 14px;
+  gap: 16px;
   text-align: left;
   font-weight: 550;
 }
@@ -218,20 +219,21 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
-  padding: 10px 0;
+  padding: 8px 0;
   border-block: 1px solid var(--border);
 }
 .more-themes button {
   flex-direction: column;
-  gap: 6px;
-  min-height: 58px;
-  border-radius: 12px;
-  font-size: 12px;
+  gap: 8px;
+  min-height: 56px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
   color: var(--muted);
 }
 .more-themes .theme-swatch {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
 }
 .more-themes button[aria-pressed="true"] {
   background: var(--active);
@@ -246,16 +248,17 @@
 }
 .context-periods + .context-periods,
 .context-filters {
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
 }
 .context-periods button {
-  min-height: 42px;
-  padding: 0 15px;
-  border-radius: 999px;
-  background: var(--bg);
-  font-size: 14px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-full);
+  background: var(--well);
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
   font-weight: 500;
 }
 .context-periods button[aria-pressed="true"] {
@@ -264,7 +267,7 @@
 }
 .context-actions > * {
   flex: 1;
-  min-height: 46px;
+  min-height: 48px;
 }
 
 @media (max-width: 760px) {
@@ -277,27 +280,28 @@
     overflow: hidden;
   }
   .shell .icon {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
   }
   .shell .pagination button {
     min-width: 48px;
     min-height: 48px;
   }
   .shell .tabs button {
-    min-height: 36px;
-    font-size: 13px;
+    min-height: 40px;
+    font-size: var(--text-sm);
+    line-height: var(--line-sm);
   }
   .shell article {
     padding: 16px;
   }
   .shell footer {
-    margin-top: 18px;
+    margin-top: 16px;
   }
 
   /* Tabs of a page: one line that scrolls. */
   .shell .section-bar {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
   }
   .shell .section-tabs {
     flex-wrap: nowrap;
@@ -308,7 +312,7 @@
   }
   .shell .section-tabs button {
     flex: 1 0 auto;
-    min-height: 38px;
+    min-height: 40px;
   }
 
   /* A dialog is a panel at the bottom of the screen. */
@@ -320,9 +324,9 @@
     margin: auto 0 0;
     padding: 0 16px;
     border-width: 1px 0 0;
-    border-radius: 22px 22px 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     overscroll-behavior: contain;
-    animation: panel-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: panel-in 0.24s var(--ease);
   }
   .shell dialog.workspace-dialog::after,
   .shell dialog.import-dialog::after {
@@ -336,7 +340,7 @@
     top: 0;
     z-index: 5;
     margin: 0 -16px 8px;
-    padding: 18px 8px 4px 16px;
+    padding: 16px 8px 4px 16px;
     background: var(--surface);
     touch-action: none;
   }
@@ -347,27 +351,27 @@
     position: absolute;
     top: 8px;
     left: 50%;
-    width: 38px;
+    width: 40px;
     height: 4px;
-    margin-left: -19px;
-    border-radius: 4px;
+    margin-left: -16px;
+    border-radius: var(--radius-xs);
     background: var(--border);
   }
   .shell dialog.import-dialog > .heading button {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
   }
   .shell .workspace-dialog .actions {
     position: sticky;
     bottom: 0;
     z-index: 4;
-    margin: 12px -16px 0;
-    padding: 12px 16px;
+    margin: 16px -16px 0;
+    padding: 16px 16px;
     border-top: 1px solid var(--border);
     background: var(--surface);
   }
   .shell .workspace-dialog .actions button {
-    min-height: 44px;
+    min-height: 48px;
   }
 }
 .popup-handle {
@@ -387,28 +391,29 @@
   }
   .shell .search-dialog .matches button {
     min-height: 56px;
-    padding: 8px 10px;
+    padding: 8px 8px;
   }
 
   /* The rows of a select. */
   .select-panel .table-select-list {
-    font-size: 15px;
+    font-size: var(--text-md);
+    line-height: var(--line-md);
     white-space: normal;
   }
   .select-panel .table-select-list [role="option"] > span {
-    height: 50px;
-    padding-inline: 10px;
+    height: 48px;
+    padding-inline: 8px;
   }
   .select-panel .table-select-head > span {
     position: static;
-    padding-inline: 10px;
+    padding-inline: 8px;
   }
   .select-panel .table-select-search {
-    min-height: 46px;
+    min-height: 48px;
   }
   .select-panel .table-select-tabs button {
     flex: 1;
-    min-height: 44px;
+    min-height: 48px;
   }
 
   /* The refinements of the library and the games of Insights. */
@@ -423,8 +428,9 @@
     max-height: none;
   }
   .shell .workspace-dialog .o-games-panel label {
-    min-height: 44px;
-    font-size: 15px;
+    min-height: 48px;
+    font-size: var(--text-md);
+    line-height: var(--line-md);
     color: var(--text);
   }
   .shell .workspace-dialog .toggles {
@@ -436,7 +442,7 @@
   }
   .shell .workspace-dialog .toggles button {
     min-height: 40px;
-    padding: 0 14px;
+    padding: 0 16px;
   }
   .shell .workspace-dialog .refine-limit {
     padding-left: 0;
@@ -448,27 +454,27 @@
     height: calc(100dvh - 12px - env(safe-area-inset-top));
     max-height: none;
     margin: auto 0 0;
-    border-radius: 22px 22px 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     background: var(--surface);
     overscroll-behavior: contain;
-    animation: panel-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: panel-in 0.24s var(--ease);
   }
   .popup-handle {
     position: sticky;
     top: 0;
     z-index: 4;
     display: block;
-    height: 26px;
+    height: 28px;
     background: var(--surface);
     touch-action: none;
   }
   .popup-handle::before {
     content: "";
     display: block;
-    width: 38px;
+    width: 40px;
     height: 4px;
     margin: 0 auto;
-    border-radius: 4px;
+    border-radius: var(--radius-xs);
     background: var(--border);
     translate: 0 10px;
   }
@@ -487,7 +493,7 @@
     background: var(--surface);
   }
   .shell .popup-steps button {
-    min-height: 44px;
+    min-height: 48px;
   }
 }
 @keyframes panel-in {

@@ -1,8 +1,13 @@
 import type { Viewport } from "next";
 import type { ReactNode } from "react";
 import { GeistSans } from "geist/font/sans";
+import "./styles/tokens.css";
 import "./globals.css";
-import "./explorer/explorer.css";
+import "./explorer/shared.css";
+import "./explorer/library.css";
+import "./explorer/plays.css";
+import "./explorer/play.css";
+import "./explorer/game.css";
 import "./board/board.css";
 import "./analytics/style.css";
 import "./activity/style.css";
@@ -21,7 +26,7 @@ export const metadata = {
 // controls out of it.
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#0c101c",
+  themeColor: "#0a0d18",
 };
 export default function Layout({ children }: { children: ReactNode }) {
   return (

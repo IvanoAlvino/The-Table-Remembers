@@ -164,6 +164,20 @@ export function dateText(day: string, _p?: Preferences) {
   const [y, m, d] = day.slice(0, 10).split("-");
   return `${Number(d)} ${months[Number(m) - 1]} ${y}`;
 }
+// "5 weeks ago" for a day in the past. Both values are calendar days.
+export function ago(day: string, today: string) {
+  const days = Math.round(
+    (Date.parse(today.slice(0, 10)) - Date.parse(day.slice(0, 10))) / 86400000,
+  );
+  const some = (n: number, unit: string) =>
+    n + " " + unit + (n === 1 ? "" : "s") + " ago";
+  if (days <= 0) return "Today";
+  if (days === 1) return "Yesterday";
+  if (days < 14) return some(days, "day");
+  if (days < 63) return some(Math.round(days / 7), "week");
+  if (days < 730) return some(Math.round(days / 30.44), "month");
+  return some(Math.floor(days / 365.25), "year");
+}
 const dayFormats = new Map<string, Intl.DateTimeFormat>();
 export function dayInZone(instant: Date, p: Preferences) {
   let format = dayFormats.get(p.timeZone);

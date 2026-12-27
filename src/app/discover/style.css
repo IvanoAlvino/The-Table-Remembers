@@ -9,7 +9,7 @@
 .discovery-heading > small {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 .discovery-heading {
@@ -19,23 +19,24 @@
   margin: 0;
 }
 .discovery .discovery-heading > small {
-  gap: 7px;
+  gap: 8px;
 }
 .discovery .toolbar {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 .pick-fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-  gap: 14px;
-  margin: 17px 0;
+  gap: 16px;
+  margin: 16px 0;
 }
 .pick-fields label,
 .match-editor label {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
   color: var(--muted);
 }
 .pick-fields input,
@@ -45,17 +46,19 @@
   max-width: 100%;
   min-width: 0;
   min-height: 40px;
-  padding: 8px 10px;
-  background: var(--bg);
+  padding: 8px 8px;
+  background: var(--well);
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   color: var(--text);
-  font-size: 13px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
 }
 .pick-options {
-  margin: 12px 0;
-  gap: 9px 22px;
-  font-size: 13px;
+  margin: 16px 0;
+  gap: 8px 24px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
 }
 .pick-options label {
   display: flex;
@@ -69,57 +72,61 @@
   accent-color: var(--brand);
 }
 .picker-row strong {
-  font-size: 16px;
+  font-size: var(--text-md);
+  line-height: var(--line-md);
   margin-right: auto;
 }
 .picker-row .search {
   max-width: 340px;
   min-width: 0;
   flex: 1 1 198px;
-  height: 41px;
+  height: 40px;
 }
 .picker-row .primary {
-  font-size: 13px;
-  min-height: 41px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
+  min-height: 40px;
 }
 .pick-feature,
 .pick-card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 20px;
+  gap: 24px;
   align-items: start;
 }
 .pick-feature {
-  background: linear-gradient(112deg, var(--active), var(--surface) 72%);
+  background: linear-gradient(112deg, var(--active), var(--glass-card) 72%);
   border-color: color-mix(in srgb, var(--accent) 32%, var(--surface));
-  padding: 26px;
-  gap: 28px;
+  padding: 24px;
+  gap: 32px;
 }
 .pick-feature > .art {
   width: clamp(124px, 14vw, 176px);
   height: auto;
   align-self: center;
-  border-radius: 14px;
-  box-shadow: 0 10px 24px #090e202c;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
 }
 .pick-feature > div {
   align-self: center;
 }
 .pick-feature .pick-name {
-  font-size: 25px;
+  font-size: var(--text-xl);
+  line-height: var(--line-xl);
   letter-spacing: -0.7px;
 }
 .pick-kicker {
   color: var(--accent);
   font-weight: 600;
-  gap: 7px;
-  font-size: 12px;
-  margin-bottom: 6px;
+  gap: 8px;
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+  margin-bottom: 8px;
 }
 .pick-name {
   display: block;
-  font-size: 17px;
-  line-height: 1.28;
+  font-size: var(--text-md);
+  line-height: var(--line-md);
   letter-spacing: -0.35px;
   font-weight: 600;
   text-align: left;
@@ -127,60 +134,61 @@
   max-width: 100%;
 }
 .pick-meta {
-  font-size: 13px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
   color: var(--text);
   gap: 8px 16px;
-  margin: 12px 0;
+  margin: 16px 0;
 }
 .pick-meta span {
-  gap: 6px;
+  gap: 8px;
 }
 .pick-meta svg {
   color: var(--muted);
 }
 .pick-tags {
-  gap: 6px;
-  margin: 10px 0 14px;
+  gap: 8px;
+  margin: 8px 0 16px;
 }
 .pick-tags > span {
   display: inline-block;
   background: var(--hover);
-  border-radius: 6px;
-  padding: 5px 9px;
-  font-size: 12px;
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
 }
 .pick-feature .pick-tags > span {
   background: color-mix(in srgb, var(--accent) 14%, var(--surface));
 }
 .pick-feature > div > .link {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 .pick-description .link {
-  font-size: 12px;
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
 }
 .pick-warning {
-  color: #ffd39e;
-}
-.light .pick-warning {
-  color: #985010;
+  color: var(--gold-text);
 }
 .pick-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 .pick-card {
-  padding: 18px;
-  gap: 14px;
+  padding: 16px;
+  gap: 16px;
 }
 .pick-card > .art {
-  width: 58px;
-  height: 58px;
-  border-radius: 9px;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
 }
 .pick-help {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
 }
 .discovery summary {
   cursor: pointer;
@@ -193,12 +201,12 @@
   display: flex;
   justify-content: flex-start;
   text-align: left;
-  gap: 12px;
-  margin-top: 12px;
+  gap: 16px;
+  margin-top: 16px;
 }
 .match-editor {
   min-width: 145px;
-  gap: 10px;
+  gap: 8px;
 }
 .match-editor label {
   width: 100%;
@@ -226,7 +234,7 @@
 @media (max-width: 650px) {
   .pick-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px;
   }
   .picker-row {
     gap: 8px;
@@ -238,7 +246,7 @@
   }
   .pick-feature,
   .pick-card {
-    gap: 10px;
+    gap: 8px;
     position: relative;
     grid-template-columns: minmax(0, 1fr) auto;
   }
@@ -247,21 +255,19 @@
     width: 64px;
     height: 64px;
   }
-  .pick-feature .star,
-  .pick-card .star {
-    grid-area: 1/2;
-  }
   .pick-feature > div,
   .pick-card > div {
     grid-column: 1/-1;
   }
   .pick-feature .pick-name {
-    font-size: 21px;
+    font-size: var(--text-lg);
+    line-height: var(--line-lg);
   }
   .pick-fields input,
   .discovery .pick-fields select {
-    font-size: 12px;
-    padding: 6px;
+    font-size: var(--text-xs);
+    line-height: var(--line-xs);
+    padding: 8px;
   }
 }
 @media (max-width: 420px) {
@@ -291,8 +297,8 @@
   .discovery .table-box tbody tr {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    padding: 18px 0;
+    gap: 16px;
+    padding: 16px 0;
     border-top: 1px solid var(--border);
   }
   .discovery .table-box tbody :is(th, td) {
@@ -306,7 +312,8 @@
   .discovery .table-box td[data-label]::before {
     content: attr(data-label);
     display: block;
-    font-size: 12px;
+    font-size: var(--text-xs);
+    line-height: var(--line-xs);
     color: var(--muted);
     margin-bottom: 4px;
   }
@@ -329,13 +336,13 @@ a.pick-name:hover {
 .pick-summary {
   display: flex;
   justify-content: flex-start;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
-  min-height: 62px;
-  padding: 10px 16px;
+  min-height: 64px;
+  padding: 8px 16px;
   border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--surface);
+  border-radius: var(--radius-md);
+  background: var(--glass-card);
   text-align: left;
 }
 .pick-summary svg {
@@ -352,11 +359,11 @@ a.pick-name:hover {
   .picker-row .search,
   .picker-row .primary,
   .picker-row .table-select-button {
-    min-height: 46px;
-    border-radius: 12px;
+    min-height: 48px;
+    border-radius: var(--radius-sm);
   }
   .discovery .pick-feature {
-    padding: 18px;
-    border-radius: 20px;
+    padding: 16px;
+    border-radius: var(--radius-md);
   }
 }

@@ -5,6 +5,7 @@ import {
   activityStreak,
   playResult,
   gamingGroups,
+  latestPlay,
   measure,
   memories,
   winStreak,
@@ -227,4 +228,19 @@ test("a malformed time gives a play without a start and does not throw", () => {
   const result = run([play("a", "2025-03-01 xx")]);
   assert.equal(result.sessions.length, 1);
   assert.equal(result.sessions[0].rows[0].start, undefined);
+});
+
+test("the last play is the newest one in the plays that are given", () => {
+  const morning = play("a", "2025-03-02 09:00:00"),
+    evening = play("b", "2025-03-02 21:00:00"),
+    older = play("c", "2025-03-01 23:00:00"),
+    ignored = play("d", "2025-03-05 10:00:00", { ignored: true });
+  const last = (plays) => latestPlay(plays, defaults.timeZone)?.uuid;
+  // The time decides between two plays of one day, in each order.
+  assert.equal(last([morning, evening, older]), "b");
+  assert.equal(last([older, evening, morning]), "b");
+  assert.equal(last([ignored, older]), "c");
+  // A filter removes the newer plays before the search.
+  assert.equal(last([older]), "c");
+  assert.equal(last([]), undefined);
 });

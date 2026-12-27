@@ -249,7 +249,7 @@ const weekday = (day: string) =>
  * The result in the same words as Home and Sessions ("Winner: Ada",
  * "Won together"), with a trophy for a win. Unknown results show `empty`.
  */
-function PlayOutcome({
+export function PlayOutcome({
   play,
   score,
   empty,
@@ -280,8 +280,9 @@ function PlayOutcome({
 }
 
 /** Overlapping player initials. Winners get a gold ring. */
-function PlayerStack({ play, max = 4 }: { play: Play; max?: number }) {
-  const { library } = useExplorer();
+export function PlayerStack({ play, max = 4 }: { play: Play; max?: number }) {
+  // Home shows this too, without the context of the explorer.
+  const me = useContext(Context)?.library.me;
   const winners = new Set(winnersOf(play).map((p) => p.id));
   const shown = play.players.slice(0, max);
   const more = play.players.length - shown.length;
@@ -298,7 +299,7 @@ function PlayerStack({ play, max = 4 }: { play: Play; max?: number }) {
             "tone-" +
             toneOf(p) +
             (winners.has(p.id) ? " winner" : "") +
-            (library.me?.id === p.id ? " me" : "")
+            (me?.id === p.id ? " me" : "")
           }
         >
           {initials(p.name)}

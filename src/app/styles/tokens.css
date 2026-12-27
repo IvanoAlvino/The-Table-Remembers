@@ -1,0 +1,226 @@
+/* The design tokens: scales, shared data colors and themes.
+   See docs/DESIGN_SYSTEM.md. tests/design.test.mjs checks the scales and the
+   contrast of each theme, so keep one plain value for each variable. */
+:root {
+  /* Space has no variables. Use steps of 8px, or 4px inside a control. */
+
+  /* Type: each size has its own line height. */
+  --text-xs: 12px;
+  --line-xs: 16px;
+  --text-sm: 14px;
+  --line-sm: 20px;
+  --text-md: 16px;
+  --line-md: 24px;
+  --text-lg: 20px;
+  --line-lg: 28px;
+  --text-xl: 24px;
+  --line-xl: 32px;
+  --text-2xl: 32px;
+  --line-2xl: 40px;
+  --text-3xl: 48px;
+  --line-3xl: 56px;
+  --text-4xl: 64px;
+  --line-4xl: 72px;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+
+  --control: 40px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* A phone has less width for the two largest sizes, and larger controls. */
+@media (max-width: 760px) {
+  :root {
+    --text-3xl: 32px;
+    --line-3xl: 40px;
+    --text-4xl: 40px;
+    --line-4xl: 48px;
+    --control: 48px;
+  }
+}
+
+/* Dark. The other themes replace these values. */
+.shell {
+  --bg: #0a0d18;
+  /* Opaque. For parts that cover content that scrolls below them. */
+  --surface: #161c2c;
+  --border: #2a3247;
+  --text: #f4f6ff;
+  --muted: #a9b3c9;
+  --accent: #b0a3ff;
+  --active: #28254b;
+  --hover: #20283c;
+  /* Filled controls and chart marks. --brand-ink is the text on --brand. */
+  --brand: #7156e9;
+  --brand-strong: #5e45d4;
+  --brand-soft: #a293ff;
+  --brand-ink: #ffffff;
+  /* The compared period. It must not look like the accent. */
+  --period-then: #f0b350;
+
+  /* Ambient light: three colors and how strong they are. */
+  --light-1: #6f55f0;
+  --light-2: #1f7fc4;
+  --light-3: #b2449c;
+  --light-power: 0.24;
+  /* The light of a cover. --stage-dim limits how bright a cover can be. */
+  --stage-power: 0.62;
+  --stage-dim: 0.52;
+  /* Text that is directly on the light of a cover. */
+  --stage-muted: #dadff0;
+
+  /* Glass, from the back to the front. */
+  --glass-card: rgb(24 30 48 / 0.72);
+  --glass-float: rgb(20 26 42 / 0.74);
+  --glass-overlay: rgb(22 28 44 / 0.94);
+  /* A control on a card, and a part that is lower than its card. */
+  --glass-control: rgb(255 255 255 / 0.06);
+  --well: rgb(0 0 0 / 0.24);
+  --glass-line: rgb(255 255 255 / 0.1);
+  --glass-edge: rgb(255 255 255 / 0.12);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.24), 0 8px 24px -16px rgb(0 0 0 / 0.6);
+  --shadow-2: 0 16px 40px -16px rgb(0 0 0 / 0.64);
+  --shadow-3: 0 32px 80px -16px rgb(0 0 0 / 0.72);
+
+  /* Data colors: players, teams, roles and chart slices. */
+  --tone-1: #4c8dff;
+  --tone-2: #e0952a;
+  --tone-3: #2fae7c;
+  --tone-4: #d0509f;
+  --tone-5: #8b6cf0;
+  --tone-6: #1fa7b8;
+  --gain: #52cdbd;
+  --decline: #ff8a8a;
+  --gold: #f0b350;
+  --gold-text: #f0b350;
+  --gold-fill: linear-gradient(135deg, #ffe08a, #ffb84d);
+  --gold-ink: #2a1d00;
+  color-scheme: dark;
+}
+.shell.light {
+  --bg: #eef1fa;
+  --surface: #ffffff;
+  --border: #d9dfee;
+  --text: #121932;
+  --muted: #4c566d;
+  --accent: #5238cf;
+  --active: #ebe6ff;
+  --hover: #eef1fb;
+  --period-then: #8a5700;
+  --light-1: #b9a8ff;
+  --light-2: #a5d8ff;
+  --light-3: #ffc4e4;
+  --light-power: 0.42;
+  --stage-power: 0.32;
+  --stage-dim: 1;
+  --stage-muted: #171e36;
+  --glass-card: rgb(255 255 255 / 0.76);
+  --glass-float: rgb(255 255 255 / 0.76);
+  --glass-overlay: rgb(255 255 255 / 0.95);
+  --glass-control: rgb(255 255 255 / 0.72);
+  --well: rgb(18 25 50 / 0.05);
+  --glass-line: rgb(18 25 50 / 0.1);
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --shadow-1:
+    0 1px 2px rgb(18 25 50 / 0.05), 0 8px 24px -16px rgb(40 40 110 / 0.24);
+  --shadow-2: 0 16px 40px -16px rgb(40 40 110 / 0.3);
+  --shadow-3: 0 32px 80px -16px rgb(30 30 80 / 0.4);
+  --gain: #06695b;
+  --decline: #ad2d2d;
+  --gold: #c27c0e;
+  --gold-text: #7d5100;
+  color-scheme: light;
+}
+/* Ember: warm charcoal with an orange-coral accent. */
+.shell.ember {
+  --bg: #120d0b;
+  --surface: #221b17;
+  --border: #40322a;
+  --text: #fbf3ec;
+  --muted: #c0b0a3;
+  --accent: #ff9c72;
+  --active: #472a1d;
+  --hover: #2e241e;
+  --brand: #c74520;
+  --brand-strong: #b03917;
+  --brand-soft: #ff9a6b;
+  --period-then: #7cc4ff;
+  --light-1: #e0562a;
+  --light-2: #b8860b;
+  --light-3: #a0305a;
+  --light-power: 0.2;
+  --stage-muted: #efe2d8;
+  --glass-card: rgb(38 29 24 / 0.74);
+  --glass-float: rgb(32 25 21 / 0.76);
+  --glass-overlay: rgb(34 27 23 / 0.94);
+}
+/* Lagoon: deep teal with a bright cyan accent. */
+.shell.lagoon {
+  --bg: #05161b;
+  --surface: #0f2a31;
+  --border: #1e434c;
+  --text: #eafcff;
+  --muted: #9dc0c7;
+  --accent: #4fe0e6;
+  --active: #0f4650;
+  --hover: #153840;
+  --brand: #19b9c6;
+  --brand-strong: #3fd0d8;
+  --brand-soft: #7df0ee;
+  --brand-ink: #03252b;
+  --light-1: #12a5b5;
+  --light-2: #1b6fb0;
+  --light-3: #1f9d74;
+  --light-power: 0.22;
+  --stage-muted: #d3edf2;
+  --glass-card: rgb(15 43 51 / 0.74);
+  --glass-float: rgb(11 36 43 / 0.76);
+  --glass-overlay: rgb(15 42 49 / 0.94);
+}
+/* Sand: warm cream with a terracotta accent. It also has the light class. */
+.shell.sand {
+  --bg: #f3ebdc;
+  --surface: #fffcf6;
+  --border: #e0d3bc;
+  --text: #2b2118;
+  --muted: #5f5143;
+  --accent: #9c3d17;
+  --active: #f6e2d3;
+  --hover: #f3eadb;
+  --brand: #ac4a25;
+  --brand-strong: #934020;
+  --brand-soft: #dd8a5c;
+  --period-then: #1c628c;
+  --light-1: #ffc79a;
+  --light-2: #ffe39a;
+  --light-3: #f3b3a4;
+  --stage-muted: #2b2016;
+  --glass-card: rgb(255 252 246 / 0.76);
+  --glass-float: rgb(255 251 244 / 0.76);
+  --glass-overlay: rgb(255 252 246 / 0.95);
+  --glass-control: rgb(255 253 249 / 0.72);
+  --well: rgb(74 50 24 / 0.06);
+  --glass-line: rgb(74 50 24 / 0.12);
+  --shadow-1:
+    0 1px 2px rgb(74 50 24 / 0.06), 0 8px 24px -16px rgb(74 50 24 / 0.28);
+  --shadow-2: 0 16px 40px -16px rgb(74 50 24 / 0.32);
+  --shadow-3: 0 32px 80px -16px rgb(74 50 24 / 0.42);
+}
+
+/* Opaque layers for users and browsers that do not want or have glass. */
+@media (prefers-reduced-transparency: reduce) {
+  .shell {
+    --glass-card: var(--surface) !important;
+    --glass-float: var(--surface) !important;
+    --glass-overlay: var(--surface) !important;
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .shell {
+    --glass-float: var(--surface) !important;
+    --glass-overlay: var(--surface) !important;
+  }
+}

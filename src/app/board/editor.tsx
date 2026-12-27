@@ -417,7 +417,7 @@ export function Editor({
               </button>
               {active.pin && (
                 <button
-                  className="link ml-3"
+                  className="link ml-4"
                   onClick={() => patch(active.id, { pin: undefined })}
                 >
                   Unpin

@@ -39,12 +39,13 @@ function useChart(
   }, [signature]);
   return ref;
 }
-const tooltip = {
+const tooltip = (token: (name: string, fallback: string) => string) => ({
   renderMode: "richText",
-  backgroundColor: "#20283d",
-  borderWidth: 0,
-  textStyle: { color: "#fff" },
-};
+  backgroundColor: token("--surface", "#161c2c"),
+  borderColor: token("--border", "#2a3247"),
+  borderWidth: 1,
+  textStyle: { color: token("--text", "#f4f6ff"), fontFamily: "inherit" },
+});
 
 export type Bar = {
   label: string;
@@ -77,7 +78,7 @@ export function Bars({
         animation: false,
         grid: { left: 40, top: 15, bottom: 30, right: 12 },
         tooltip: {
-          ...tooltip,
+          ...tooltip(token),
           trigger: "axis",
           axisPointer: { type: "shadow" },
           formatter: (params: unknown) => {
@@ -148,7 +149,7 @@ export function Pie({
     (token) => ({
       animation: false,
       tooltip: {
-        ...tooltip,
+        ...tooltip(token),
         trigger: "item",
         formatter: (params: unknown) => {
           const s = slices[(params as { dataIndex: number }).dataIndex];

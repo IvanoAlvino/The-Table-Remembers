@@ -9,7 +9,13 @@ import {
   Puzzle,
   UsersRound,
 } from "lucide-react";
-import { dateText, emptyFilters, keyFor, numberText } from "@/domain/workspace";
+import {
+  ago,
+  dateText,
+  emptyFilters,
+  keyFor,
+  numberText,
+} from "@/domain/workspace";
 import {
   byFrequency,
   type Game,
@@ -54,20 +60,6 @@ import {
   useExplorer,
 } from "./shared";
 
-// "5 weeks ago" for a day in the past. Both values are calendar days.
-function ago(day: string, today: string) {
-  const days = Math.round(
-    (Date.parse(today.slice(0, 10)) - Date.parse(day.slice(0, 10))) / 86400000,
-  );
-  const some = (n: number, unit: string) =>
-    n + " " + unit + (n === 1 ? "" : "s") + " ago";
-  if (days <= 0) return "Today";
-  if (days === 1) return "Yesterday";
-  if (days < 14) return some(days, "day");
-  if (days < 63) return some(Math.round(days / 7), "week");
-  if (days < 730) return some(Math.round(days / 30.44), "month");
-  return some(Math.floor(days / 365.25), "year");
-}
 // The six tones of the application, for players, roles and chart slices.
 const tones = 6;
 const plural = (n: number, unit: string) =>
@@ -160,14 +152,12 @@ function Hero({
     },
   ].filter((r) => !!r);
   return (
-    <article className="game-hero">
-      <div className="game-hero-backdrop" aria-hidden="true">
-        <Art game={game} large />
-      </div>
+    // The light of the cover behind it is the Stage of the page.
+    <section className="game-hero" aria-label="About this game">
       <Art game={game} large />
       <div className="game-hero-body">
         <div className="game-hero-top">
-          <h2>{kinds.join(" · ") || "Game"}</h2>
+          <p className="eyebrow">{kinds.join(" · ") || "Game"}</p>
           {status.map((s) => (
             <span
               key={s}
@@ -177,6 +167,10 @@ function Hero({
             </span>
           ))}
         </div>
+        {/* The h1 in the page header has this name for screen readers. */}
+        <p className="hero-title" aria-hidden="true">
+          {game.name}
+        </p>
         <p>{game.designers || "Designer unknown"}</p>
         <div className="facts">
           {game.playerRange && (
@@ -259,7 +253,7 @@ function Hero({
         </div>
       </div>
       {details && <BoardGameGeek game={game} close={() => setDetails(false)} />}
-    </article>
+    </section>
   );
 }
 

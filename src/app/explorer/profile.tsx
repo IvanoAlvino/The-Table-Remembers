@@ -356,6 +356,10 @@ export function Profile({
         )}
         <div className="flex-1">
           <h2>{player ? "Player" : "Location"}</h2>
+          {/* The h1 in the page header has this name for screen readers. */}
+          <p className="hero-title" aria-hidden="true">
+            {item.name}
+          </p>
           {first && last && (
             <p>
               {dateText(first.date, prefs)} – {dateText(last.date, prefs)}

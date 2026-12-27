@@ -626,7 +626,7 @@ function Collection({ widget: w, population: s, board }: TileProps) {
       {!!owned.length && s.previous && (
         <UsageCompared population={s} board={board} />
       )}
-      <button className="link mt-3" onClick={() => board.collection(s.filters)}>
+      <button className="link mt-4" onClick={() => board.collection(s.filters)}>
         More collection statistics <ArrowRight />
       </button>
     </>

@@ -1,0 +1,525 @@
+/* Shared parts of the pages: toolbars, tables, profiles and lists of players. */
+header > div:first-child,
+.explorer,
+.explorer > * {
+  min-width: 0;
+}
+header > div:last-child {
+  flex-shrink: 0;
+}
+h1,
+.explorer {
+  overflow-wrap: anywhere;
+}
+h1:focus {
+  outline: none;
+}
+.explorer small,
+.explorer dt,
+.explorer .caption {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+  font-weight: 400;
+}
+.explorer small {
+  display: block;
+}
+.explorer .caption {
+  margin-top: 24px;
+}
+.explorer .entity {
+  text-align: left;
+  justify-content: flex-start;
+  max-width: 100%;
+  font-size: inherit;
+}
+.explorer .library-tabs,
+.explorer .toolbar,
+.explorer .facts,
+.explorer .facts span,
+.explorer .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.explorer .toolbar {
+  margin-bottom: 16px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
+}
+.explorer .toolbar .search {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 40px;
+}
+.explorer select,
+.explorer .tabs {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
+  background: var(--glass-control);
+  min-height: 40px;
+}
+.explorer select {
+  padding: 0 8px;
+  min-width: 0;
+  max-width: min(100%, 260px);
+}
+.explorer .tabs {
+  gap: 4px;
+  width: fit-content;
+}
+.explorer .tabs button {
+  padding: 8px 16px;
+}
+.explorer .tabs button[aria-pressed="true"] {
+  background: var(--active);
+  color: var(--accent);
+}
+.explorer .modes button {
+  padding: 8px 8px;
+}
+.explorer .table-box {
+  overflow-x: auto;
+  max-width: 100%;
+  padding-block: 8px;
+}
+.explorer table {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
+  text-align: left;
+  width: 100%;
+  white-space: nowrap;
+}
+.explorer th,
+.explorer td {
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 450;
+}
+.explorer th {
+  white-space: normal;
+  min-width: 110px;
+  max-width: 320px;
+}
+.explorer thead th {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+  min-width: 80px;
+}
+.explorer th:first-child {
+  min-width: 145px;
+}
+.explorer tfoot td,
+.explorer tfoot th {
+  font-weight: 650;
+}
+.explorer tr:last-child td,
+.explorer tr:last-child th {
+  border-bottom: 0;
+}
+.explorer thead tr,
+.explorer tfoot tr {
+  border-block: 1px solid var(--border);
+}
+.explorer thead tr {
+  border-top: none;
+}
+.column-options {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
+}
+.column-options label,
+.column-options summary,
+.photo-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  width: fit-content;
+}
+.column-options label {
+  display: inline-flex;
+  margin: 16px 16px 0 0;
+}
+.directory button:hover {
+  background: var(--hover);
+}
+.detail-stack {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.detail-stack .identity {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.identity .art {
+  width: 128px;
+  height: 128px;
+}
+/* A player or a location: the picture and the name, without a card. */
+.detail-stack:not(.play-card) > .identity {
+  padding: 16px 0 24px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.identity .avatar {
+  width: 128px;
+  height: 128px;
+  font-size: var(--text-3xl);
+  line-height: var(--line-3xl);
+  box-shadow: var(--shadow-2);
+}
+.identity .avatar > svg {
+  width: 48px;
+  height: 48px;
+}
+.identity h2:has(+ .hero-title) {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
+  letter-spacing: 0;
+}
+.detail-stack .identity .hero-title {
+  margin: 0;
+  font-size: var(--text-3xl);
+  line-height: var(--line-3xl);
+}
+/* The avatar of a player is also the control that uploads a picture. */
+.avatar-edit {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  max-width: 132px;
+  text-align: center;
+}
+.avatar-edit label {
+  position: relative;
+  display: block;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.avatar-edit label span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: rgb(0 0 0 / 0.5);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.avatar-edit label:hover span,
+.avatar-edit label:has(:focus-visible) span,
+.avatar-edit[aria-busy="true"] label span {
+  opacity: 1;
+}
+.avatar-edit[aria-busy="true"] label {
+  cursor: progress;
+}
+.avatar-edit button {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+}
+.avatar-edit button:hover {
+  color: var(--accent);
+}
+.avatar-edit small {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+}
+.detail-stack p {
+  margin-top: 8px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
+}
+.detail-stack h2 {
+  margin-bottom: 8px;
+}
+.detail-stack .facts {
+  gap: 16px 24px;
+  margin-top: 8px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
+}
+.facts svg,
+.photo-state svg {
+  height: 16px;
+  width: 16px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.profile-pair {
+  display: grid;
+  gap: 16px;
+}
+.profile-pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+}
+.ranking {
+  max-height: 380px;
+  overflow: auto;
+  padding: 4px;
+}
+.ranking > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
+}
+.ranking span {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.won {
+  color: var(--gain);
+}
+@media (max-width: 590px) {
+  .explorer .toolbar {
+    gap: 8px;
+  }
+  .explorer .toolbar .search {
+    flex-basis: 100%;
+  }
+  .explorer .tabs button {
+    padding: 8px 8px;
+  }
+  .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .detail-stack .identity {
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .identity .art {
+    width: 80px;
+    height: 80px;
+  }
+  .detail-stack article {
+    padding: 16px;
+  }
+  .detail-stack .facts {
+    gap: 8px;
+  }
+}
+aside button.profile {
+  text-align: left;
+  border-radius: 0;
+}
+.explorer .detail-stack .identity > div {
+  min-width: 0;
+}
+.explorer .identity .link {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.explorer .table-box td {
+  max-width: 320px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.explorer .toggles {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
+}
+.explorer .toggles > span {
+  color: var(--muted);
+}
+.explorer .toggles button {
+  min-height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--glass-control);
+}
+.explorer .toggles button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-weight: 550;
+}
+/* The title of the thing that a page is about. The h1 of the page has the
+   same text for screen readers. */
+.hero-title {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-3xl);
+  line-height: var(--line-3xl);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.game-hero :is(.facts, .facts svg, .game-hero-body > p:not(.hero-title)) {
+  color: var(--stage-muted);
+}
+.results-card td,
+.categories td {
+  font-variant-numeric: tabular-nums;
+}
+/* A co-op win that is not in the win rate. */
+.not-counted {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+  font-weight: 400;
+}
+/* Gray, not transparent: the text keeps its contrast in all themes. */
+.uncounted-rate {
+  color: var(--muted);
+  font-weight: 400;
+}
+.uncounted-rate .a-meter i {
+  background: color-mix(in srgb, var(--muted) 55%, transparent);
+}
+/* Directory rows: short facts between the name and the arrow. */
+.directory-facts {
+  display: flex;
+  flex: none;
+  gap: 16px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  /* Phone: lists and pages. */
+  /* A sort is a button with an icon. The panel shows the selected order. */
+  .shell .toolbar .sort-select > .table-select-button,
+  .shell .refine-button {
+    justify-content: center;
+    width: 48px;
+    min-height: 48px;
+    padding: 0;
+    border-radius: var(--radius-sm);
+  }
+  .shell .toolbar .sort-select > .table-select-button :is(span, strong) {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .shell .toolbar .sort-select > .table-select-button svg:last-child {
+    display: none;
+  }
+  .shell .toolbar .sort-select > .table-select-button svg:first-child {
+    width: 20px;
+    height: 20px;
+    color: var(--text);
+  }
+  .explorer .toolbar {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .explorer .toolbar .search {
+    flex: 1 1 0;
+    min-width: 150px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+  }
+  .explorer .toolbar > p {
+    margin-left: 0;
+  }
+  .shell .toggles button {
+    min-height: 40px;
+  }
+  /* Players and locations: the facts are below the name. */
+  .directory button {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 16px;
+    gap: 4px 16px;
+    min-height: 66px;
+    border-top: 1px solid var(--border);
+  }
+  .directory button > :is(.avatar, svg) {
+    grid-row: 1 / span 2;
+  }
+  .directory button > .avatar {
+    width: 48px;
+    height: 48px;
+  }
+  .directory button > strong {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    font-size: var(--text-md);
+    line-height: var(--line-md);
+  }
+  .directory-facts {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    font-size: var(--text-xs);
+    line-height: var(--line-xs);
+  }
+  .directory button > svg {
+    grid-column: 3;
+  }
+  /* Game, player and location pages: the picture in the center. */
+  .shell .stat-row,
+  .shell .game-page .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .shell .stat-row .stat {
+    padding: 16px 16px;
+    border-radius: var(--radius-md);
+  }
+  .stat-row .stat.wide,
+  .stat-row .stat:last-child:nth-child(odd),
+  .stat-row .stat:nth-child(odd):has(+ .wide) {
+    grid-column: 1 / -1;
+  }
+  .detail-stack {
+    gap: 16px;
+  }
+  .detail-stack:not(.play-card) > .identity {
+    flex-direction: column;
+    gap: 16px;
+    padding: 8px 0 16px;
+    text-align: center;
+  }
+  .detail-stack:not(.play-card) > .identity .avatar {
+    width: 96px;
+    height: 96px;
+    font-size: var(--text-2xl);
+    line-height: var(--line-2xl);
+  }
+}
+@media (hover: none) {
+  /* Without a mouse, nothing can depend on hover: the control that uploads a
+   picture shows as a badge. */
+  .avatar-edit label span {
+    inset: auto -2px -2px auto;
+    width: 32px;
+    height: 32px;
+    opacity: 1;
+  }
+}

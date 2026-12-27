@@ -1,0 +1,463 @@
+/* Play details: header, standings and score sheet. */
+.notes {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* The boards and the variant of a play, directly below the game name. */
+.play-boards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+.play-boards li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 4px 16px 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--active);
+  color: var(--text);
+  font-size: var(--text-md);
+  line-height: var(--line-md);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.play-boards svg {
+  flex: none;
+  color: var(--accent);
+}
+.play-notes h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.play-notes h2 svg {
+  flex: none;
+  color: var(--accent);
+}
+.play-notes .notes {
+  color: var(--text);
+  font-size: var(--text-md);
+  line-height: var(--line-md);
+}
+.photo-state {
+  margin-top: 16px;
+  color: var(--muted);
+  cursor: default;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
+}
+/* Play details: one centered card, not the full page width. */
+.explorer .play-card {
+  max-width: 880px;
+  margin: 0 auto;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--glass-card);
+  box-shadow:
+    inset 0 1px var(--glass-edge),
+    var(--shadow-2);
+  overflow: hidden;
+}
+.explorer .play-card > article {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.explorer .play-card > article + article {
+  border-top: 1px solid var(--border);
+}
+/* The notes of a play stand out, directly below the header. */
+.explorer .play-card > .play-notes {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+/* The header of a play: the cover and the name on the light of the cover. */
+.explorer .play-card > .identity {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 40px 32px;
+}
+@media (max-width: 590px) {
+  .explorer .play-card > .identity {
+    padding: 24px 16px;
+  }
+}
+.play-card > .identity > .stage {
+  height: 100%;
+  mask-image: linear-gradient(black 48%, transparent);
+}
+.play-card > .identity > .art {
+  border-radius: var(--radius-md);
+}
+.play-card > .identity > img.art {
+  background: none;
+  filter: drop-shadow(0 16px 16px rgb(0 0 0 / 0.4));
+}
+.play-card > .identity h2 .link {
+  color: var(--text);
+  font-size: var(--text-2xl);
+  line-height: var(--line-2xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.play-card > .identity :is(p, .facts, .facts svg, .link) {
+  color: var(--stage-muted);
+}
+.play-card > .identity .facts .link {
+  color: var(--text);
+}
+.play-card > .identity .play-outcome {
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-md);
+  line-height: var(--line-md);
+}
+/* Score sheet: compact columns, category column stays visible on scroll. */
+.explorer .score-sheet table {
+  width: 75%;
+  min-width: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.explorer .score-sheet th,
+.explorer .score-sheet td {
+  padding: 8px 16px;
+}
+.explorer .score-sheet thead th:not(:first-child) {
+  max-width: 144px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+}
+.explorer .score-sheet tbody th,
+.explorer .score-sheet tfoot th,
+.explorer .score-sheet thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  min-width: 210px;
+  max-width: 330px;
+  white-space: normal;
+}
+.explorer .score-sheet tbody th small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+  font-weight: 400;
+}
+.explorer .score-sheet td {
+  min-width: 84px;
+  text-align: center;
+}
+.explorer .score-sheet td.best {
+  color: var(--accent);
+  font-weight: 650;
+}
+.explorer .score-sheet tfoot th,
+.explorer .score-sheet tfoot td {
+  font-weight: 650;
+  border-top: 2px solid var(--border);
+  border-bottom: 0;
+}
+/* Play details pop-up over the page. */
+dialog.play-popup {
+  width: min(960px, 100vw - 32px);
+  max-width: none;
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  overflow: auto;
+}
+/* The dialog is the card. */
+dialog.play-popup .play-card {
+  width: 100%;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.explorer .play-card {
+  position: relative;
+}
+.play-card .popup-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--glass-line);
+  border-radius: 50%;
+  background: var(--glass-overlay);
+}
+/* The name does not go below the close button. */
+dialog.play-popup .play-card > .identity {
+  padding-right: 72px;
+}
+.explorer .score-sheet table {
+  margin-inline: auto;
+}
+/* The score sheet shows in full: only the dialog or the page scrolls. */
+.explorer .score-sheet {
+  max-height: none;
+}
+/* Team colors: the standings and the score sheet use the same tone per team. */
+.play-card .tone-0 {
+  --team: var(--tone-1);
+}
+.play-card .tone-1 {
+  --team: var(--tone-2);
+}
+.play-card .tone-2 {
+  --team: var(--tone-3);
+}
+.play-card .tone-3 {
+  --team: var(--tone-4);
+}
+.play-card .tone-4 {
+  --team: var(--tone-5);
+}
+.play-card .tone-5 {
+  --team: var(--tone-6);
+}
+.play-card .team-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 8px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--team) 16%, transparent);
+  color: color-mix(in srgb, var(--team) 70%, var(--text));
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.play-card .team-chip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--team);
+}
+.play-card .team-chip small {
+  color: var(--muted);
+  font-weight: 450;
+}
+/* Score sheet: a team column header holds the team label and the member names. */
+.play-card .score-sheet thead th.team-col {
+  min-width: 132px;
+  max-width: none;
+  padding: 8px 16px;
+  overflow: visible;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.play-card .score-sheet thead th.team-col small {
+  display: block;
+  white-space: normal;
+  margin-top: 8px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.play-card .score-sheet td.team-col {
+  min-width: 132px;
+}
+/* Standings: same column order and labels with or without teams. */
+.play-card .standings th,
+.play-card .standings td {
+  padding: 16px 16px;
+  vertical-align: middle;
+}
+.play-card .standings thead th {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+  font-weight: 500;
+}
+.play-card .standings tbody th small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+  font-weight: 400;
+}
+.play-card .standings td.score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.play-card .role-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--text);
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* Standings: the winner row stands out. */
+.play-card tr.winner-row > * {
+  background: color-mix(in srgb, var(--gold) 12%, var(--surface));
+}
+.play-card tr.winner-row > th {
+  font-weight: 650;
+}
+.play-card tr.winner-row > th a {
+  font-weight: 650;
+}
+.play-card .winner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--gold) 24%, transparent);
+  color: var(--gold-text);
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.play-card .muted {
+  color: var(--muted);
+}
+/* Rating changes: green for a gain, red for a loss. */
+.rating-change {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rating-change .arrow {
+  margin-right: 4px;
+  font-size: var(--text-xs);
+  vertical-align: 0.1em;
+}
+.rating-change.up {
+  color: var(--gain);
+  font-weight: 600;
+}
+.rating-change.down {
+  color: var(--decline);
+  font-weight: 600;
+}
+/* Newer and older play at the end of the play pop-up. */
+.popup-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--glass-line);
+}
+.popup-steps button:disabled {
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  /* Phone: play details. */
+  /* Standings: the name and the score, then the labels below the name. */
+  .shell .standings :is(table, tbody) {
+    display: block;
+  }
+  .shell .standings thead {
+    display: none;
+  }
+  .shell .standings tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin-bottom: 8px;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    background: var(--well);
+  }
+  .shell .standings tbody tr :is(th, td) {
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .shell .standings tbody th {
+    flex: 1 1 60%;
+    font-size: var(--text-md);
+    line-height: var(--line-md);
+  }
+  .shell .standings td.score {
+    flex: none;
+    margin-left: auto;
+    font-size: var(--text-lg);
+    line-height: var(--line-lg);
+    font-weight: 650;
+  }
+  .shell .standings td:has(> .muted) {
+    display: none;
+  }
+  .shell .standings tr.winner-row {
+    background: color-mix(in srgb, var(--gold) 14%, var(--surface));
+  }
+  /* Score sheet: a narrow first column that stays in view. */
+  .shell .score-sheet table {
+    width: 100%;
+  }
+  .shell .score-sheet tbody th,
+  .shell .score-sheet tfoot th,
+  .shell .score-sheet thead th:first-child {
+    min-width: 104px;
+    max-width: 128px;
+    padding: 8px 8px 8px 0;
+  }
+  .shell .score-sheet td {
+    min-width: 64px;
+    padding: 8px 8px;
+  }
+  .shell .play-card .score-sheet :is(th.team-col, td.team-col) {
+    min-width: 64px;
+    padding-inline: 8px;
+  }
+  /* The standings show the role. Here only its color stays, above the name. */
+  .shell .play-card .score-sheet thead .team-chip {
+    padding: 0;
+    background: none;
+  }
+  .score-sheet thead .team-chip > span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .shell .play-card .score-sheet thead th.team-col small {
+    margin-top: 4px;
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+  .score-sheet thead .team-col .player-name {
+    flex-direction: column;
+    gap: 4px;
+  }
+  /* A long team or role wraps in its label. */
+  .shell .standings :is(.team-chip, .role-chip) {
+    max-width: 100%;
+    border-radius: var(--radius-sm);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .standings .team-chip i {
+    flex: none;
+  }
+}

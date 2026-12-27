@@ -3,29 +3,30 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 .report-step {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   min-height: 40px;
   border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface);
-  padding: 0 3px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-control);
+  padding: 0 4px;
 }
 .report-step strong,
 .report-step span {
   min-width: 64px;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .report-step button {
-  padding: 6px;
-  border-radius: 6px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
   color: var(--muted);
 }
 .report-step button:hover:not(:disabled) {
@@ -38,7 +39,7 @@
 }
 .report-themes {
   display: inline-flex;
-  gap: 6px;
+  gap: 8px;
   padding: 0 4px;
 }
 .report-themes button {
@@ -56,13 +57,14 @@
 .report-downloads button:not(.primary) {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 40px;
-  padding: 0 13px;
+  padding: 0 16px;
   border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface);
-  font-size: 13px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-control);
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
   font-weight: 500;
   color: var(--muted);
 }
@@ -84,13 +86,14 @@
 .report-downloads .primary {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 40px;
 }
 .reports [role="alert"],
 .reports [role="status"] {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
   color: var(--muted);
 }
 .reports [role="alert"] {
@@ -113,18 +116,18 @@
   max-height: 78dvh;
   width: auto;
   height: auto;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
 }
 .report-present {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 8px;
+  right: 8px;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  color: white;
   background: rgb(0 0 0 / 0.45);
   opacity: 0;
   transition: opacity 0.15s;
@@ -137,12 +140,12 @@
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 .report-strip button {
   width: 120px;
   padding: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   opacity: 0.6;
   box-shadow: 0 0 0 1px var(--border);
@@ -170,7 +173,7 @@
 .report-stage {
   display: grid;
   justify-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 .report-stage img {
   max-width: 100%;
@@ -181,7 +184,7 @@
 /* Data: a tab for each table. */
 .report-data {
   display: grid;
-  gap: 12px;
+  gap: 16px;
 }
 .report-data .tabs {
   flex-wrap: wrap;
@@ -189,7 +192,8 @@
 }
 .report-note {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
   color: var(--muted);
 }
 .report-data .table-box table {
@@ -197,7 +201,7 @@
   text-align: left;
 }
 .report-data .table-box :is(td, th) {
-  padding: 10px 14px;
+  padding: 8px 16px;
   border-bottom: 1px solid var(--border);
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
@@ -209,19 +213,20 @@
 .report-name {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .report-thumb {
   flex: none;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
   object-fit: cover;
   background: var(--hover);
   font-style: normal;
-  font-size: 12px;
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
   font-weight: 600;
   color: var(--muted);
 }
@@ -254,11 +259,11 @@
     flex: 1;
   }
   .report-step {
-    min-height: 46px;
+    min-height: 48px;
   }
   .report-step button {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
   }
   .report-themes {
     gap: 4px;
@@ -266,7 +271,7 @@
   .report-themes button {
     width: 32px;
     height: 32px;
-    margin: 6px;
+    margin: 8px;
   }
   .report-downloads {
     width: 100%;
@@ -274,9 +279,10 @@
   .report-downloads button {
     flex: 1;
     justify-content: center;
-    min-height: 46px;
+    min-height: 48px;
   }
   .shell .report-pages {
+    box-shadow: none;
     padding: 0;
     border: 0;
     background: none;
@@ -288,7 +294,7 @@
   .report-slides {
     display: flex;
     overflow-x: auto;
-    border-radius: 14px;
+    border-radius: var(--radius-md);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
@@ -302,7 +308,7 @@
     scroll-snap-align: center;
   }
   .report-present {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
   }
 }

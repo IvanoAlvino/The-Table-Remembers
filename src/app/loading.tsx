@@ -8,7 +8,7 @@ export default function Loading() {
             <article className="h-32" key={i} />
           ))}
         </section>
-        <article className="h-80 mt-5" aria-hidden />
+        <article className="h-80 mt-4" aria-hidden />
       </main>
     </div>
   );

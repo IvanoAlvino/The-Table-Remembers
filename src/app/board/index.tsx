@@ -41,12 +41,17 @@ import {
 import { phoneQuery, useMobileShell } from "../ui/use-phone";
 import { Editor } from "./editor";
 import { Tile } from "./tiles";
+import { LastPlay } from "./hero";
 
 export type BoardProps = {
   state: Snapshot | null;
   commit: (s: Snapshot) => void;
   scope: "local" | "sample" | "saved";
   library: Library;
+  /** The newest play in the filters. */
+  last?: Play;
+  /** The filters hide some plays. */
+  narrowed: boolean;
   all: Play[];
   filters: Filters;
   items: Catalog;
@@ -213,6 +218,16 @@ export function Board(props: BoardProps) {
     );
   return (
     <div className="board">
+      {props.last && (
+        <LastPlay
+          play={props.last}
+          narrowed={props.narrowed}
+          quiet={library.sample}
+          today={today}
+          prefs={prefs}
+          open={props.open}
+        />
+      )}
       {(data.layouts.length > 1 || comparable) && (
         <div className="board-bar">
           {data.layouts.length > 1 && (

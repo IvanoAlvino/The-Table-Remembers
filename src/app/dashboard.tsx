@@ -50,6 +50,8 @@ import { ContextPill, ContextSheet } from "./context-sheet";
 import { Boundary } from "./ui/boundary";
 import type { LastImport } from "@/domain/import";
 import { Board } from "./board";
+import { Stage } from "./stage";
+import { latestPlay } from "@/domain/activity";
 import { Covers } from "./art";
 import { ownChange, startOffline, useOffline } from "./offline";
 import { OfflineBar } from "./offline-bar";
@@ -195,6 +197,9 @@ export default function Dashboard({
       matchesPlay(p, filters, bounds),
   );
   const active = chips(filters, items, prefs);
+  const home = page === "Home" && !target;
+  // Home starts with the last play, in the light of its cover.
+  const last = home ? latestPlay(plays, prefs.timeZone) : undefined;
   // The Overview tab of Insights and Reports have their own controls. The
   // Period and the Filters of the header do not apply there.
   const ownControls =
@@ -301,6 +306,17 @@ export default function Dashboard({
         data-version={version?.version}
         className={`shell ${prefs.theme} ${isLight(prefs.theme) ? "light" : ""} ${collapsed ? "compact" : ""}`}
       >
+        <Stage
+          game={
+            target
+              ? target.kind === "play"
+                ? target.play.game
+                : target.kind === "games"
+                  ? target.item
+                  : undefined
+              : last?.game
+          }
+        />
         <aside>
           <div className="brand">
             <Logo />
@@ -420,7 +436,8 @@ export default function Dashboard({
               pick={(theme) => toggle({ theme })}
             />
             <button
-              className="primary"
+              // With your own library, the page has the primary button.
+              className={library.sample ? "primary" : "filter-button"}
               disabled={offline}
               onClick={() => setModal("open")}
             >
@@ -431,14 +448,26 @@ export default function Dashboard({
           <div className="content">
             <OfflineBar importedAt={saved?.info.importedAt} prefs={prefs} />
             {error && <p role="alert">{error}</p>}
-            <header className={target ? "entity-header" : "page-header"}>
+            <header
+              className={
+                target
+                  ? "entity-header"
+                  : "page-header" + (home ? " home-header" : "")
+              }
+            >
               <div>
                 {(target || view.drill) && (
                   <button className="link" onClick={() => history.back()}>
                     <ArrowLeft /> Back
                   </button>
                 )}
-                <h1 tabIndex={-1}>
+                {/* A game, player or location shows its name in the content. */}
+                <h1
+                  tabIndex={-1}
+                  className={
+                    target && target.kind !== "play" ? "sr-only" : undefined
+                  }
+                >
                   {target
                     ? target.kind === "play"
                       ? "Play details"
@@ -559,6 +588,8 @@ export default function Dashboard({
                 </article>
               ) : (
                 <Board
+                  last={last}
+                  narrowed={plays.length < activePlays.length}
                   state={temp ? previewBoard : board}
                   commit={temp ? setPreviewBoard : setBoard}
                   scope={temp ? "local" : library.sample ? "sample" : "saved"}

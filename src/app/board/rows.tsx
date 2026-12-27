@@ -95,7 +95,7 @@ export function Plays({
     <div className="plays">
       {plays.map((p, i) => (
         <button onClick={() => select(p)} key={i}>
-          <span className="flex items-center gap-3 min-w-0">
+          <span className="flex items-center gap-4 min-w-0">
             <Art game={p.game} />
             <strong className="truncate">{p.game.name}</strong>
           </span>

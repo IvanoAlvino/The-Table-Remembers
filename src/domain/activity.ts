@@ -1,5 +1,11 @@
 import type { Play, Player } from "./preview";
-import { appearances, contest, groupBy, mission } from "./contests.ts";
+import {
+  appearances,
+  chronological,
+  contest,
+  groupBy,
+  mission,
+} from "./contests.ts";
 import { keyFor, type Preferences } from "./workspace.ts";
 import { people } from "./sessions.ts";
 
@@ -154,6 +160,17 @@ export function winnersOf(play: Play): Player[] {
     : play.winners;
 }
 // The result of one play in plain words, or nothing when it is unknown.
+/** The newest play. The time decides between the plays of the last day. */
+export function latestPlay(plays: Play[], timeZone: string) {
+  const day = plays.reduce(
+    (d, p) => (!p.ignored && p.date > d ? p.date : d),
+    "",
+  );
+  return chronological(
+    plays.filter((p) => p.date === day),
+    timeZone,
+  ).at(-1)?.play;
+}
 export function playResult(play: Play) {
   if (play.coop) {
     const won = mission(play);

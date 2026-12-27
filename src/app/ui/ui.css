@@ -4,55 +4,47 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 /* The tabs of a page (History, Calendar, …): a bit of space before the
    content below them. */
 .explorer > .section-bar {
-  margin-bottom: 12px;
+  margin-bottom: 24px;
 }
 .section-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 .stat-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 .stat-row .stat {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 15px 20px;
-  position: relative;
-  overflow: hidden;
-}
-.stat-row .stat:before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: var(--accent);
+  gap: 4px;
+  padding: 24px;
 }
 .stat-row .stat b,
 .stat-row .stat b .link {
-  font-weight: 650;
-  font-size: 26px;
+  font-size: var(--text-2xl);
+  line-height: var(--line-2xl);
+  font-weight: 660;
+  letter-spacing: -0.035em;
   color: var(--text);
-  margin: 2px 0;
 }
 .stat-row .stat small {
   color: var(--muted);
 }
 .empty-state {
   text-align: center;
-  padding: 40px 18px;
+  padding: 40px 16px;
 }
 .empty-state p {
-  margin: 8px 0 14px;
+  margin: 8px 0 16px;
   color: var(--muted);
 }
 .crumb {
@@ -67,7 +59,7 @@
   margin-right: 4px;
 }
 .table-box {
-  margin-top: 12px;
+  margin-top: 16px;
   max-height: 62vh;
 }
 .table-box thead th {
@@ -92,7 +84,7 @@
   font: inherit;
   color: inherit;
   white-space: nowrap;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 .table-box th .sort svg {
   opacity: 0.35;
@@ -106,45 +98,38 @@
 .table-box th[aria-sort] .sort svg {
   opacity: 1;
 }
-.field-inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.field-inline select {
-  color: var(--text);
-}
 .rank-upload {
-  margin-top: 22px;
-  padding-top: 18px;
+  margin-top: 24px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
   display: grid;
   gap: 8px;
 }
 .rank-upload h3 {
-  font-size: 15px;
+  font-size: var(--text-md);
+  line-height: var(--line-md);
   font-weight: 600;
 }
 .rank-upload p,
 .rank-upload small {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
 }
 .rank-steps {
   list-style: decimal;
   display: grid;
-  gap: 10px;
-  padding-left: 20px;
-  font-size: 13px;
+  gap: 8px;
+  padding-left: 24px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
 }
 .rank-steps li {
   display: list-item;
 }
 .rank-steps li > * {
   display: flex;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .rank-steps li > span {
   margin-top: 0;
@@ -163,10 +148,10 @@
 .rank-source {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 8px;
+  padding: 8px 16px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   color: var(--accent);
   font-weight: 500;
   text-decoration: none;
@@ -181,7 +166,8 @@
 }
 .field-wide small {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
 }
 
 /* The select of the app (ui/select.tsx): a button that opens a menu of rows. */
@@ -192,14 +178,15 @@
 .table-select-button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 40px;
-  padding: 0 11px;
+  padding: 0 8px;
   border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface);
+  border-radius: var(--radius-sm);
+  background: var(--glass-control);
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
 }
 .table-select-button strong {
   color: var(--text);
@@ -211,16 +198,18 @@
 .table-select-menu {
   position: absolute;
   z-index: 20;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   left: 0;
   min-width: min(420px, 100vw - 16px);
   max-width: calc(100vw - 16px);
   max-height: min(560px, 70dvh);
   overflow: auto;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+  border-radius: var(--radius-sm);
+  background: var(--glass-overlay);
+  box-shadow:
+    inset 0 1px var(--glass-edge),
+    var(--shadow-3);
 }
 /* Not enough room to the right: align with the right edge of the button. */
 .table-select-menu.flip {
@@ -231,7 +220,8 @@
   display: table;
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
   white-space: nowrap;
 }
 .table-select-head,
@@ -241,8 +231,8 @@
 .table-select-head > span,
 .table-select-list [role="option"] > span {
   display: table-cell;
-  padding: 0 14px;
-  height: 42px;
+  padding: 0 16px;
+  height: 40px;
   vertical-align: middle;
   color: var(--muted);
 }
@@ -252,12 +242,12 @@
 .table-select-list .choice-icon > * {
   display: inline-block;
   vertical-align: middle;
-  margin-right: 6px;
+  margin-right: 8px;
 }
 .table-select-head > span {
   position: sticky;
   top: 0;
-  height: 34px;
+  height: 32px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   font-weight: 500;
@@ -285,13 +275,14 @@
   display: block;
   width: calc(100% - 16px);
   margin: 8px;
-  min-height: 36px;
-  padding: 0 10px;
+  min-height: 40px;
+  padding: 0 8px;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
+  border-radius: var(--radius-sm);
+  background: var(--glass-control);
   color: var(--text);
-  font-size: 13px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
 }
 .table-select-tabs {
   display: flex;
@@ -300,10 +291,11 @@
   border-bottom: 1px solid var(--border);
 }
 .table-select-tabs button {
-  padding: 8px 12px;
+  padding: 8px 16px;
   border-bottom: 2px solid transparent;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
 }
 .table-select-tabs button[aria-selected="true"] {
   border-bottom-color: var(--accent);
@@ -312,9 +304,10 @@
 }
 .table-select-caption {
   margin: 0;
-  padding: 10px 14px 4px;
+  padding: 8px 16px 4px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
 }
 /* Rows without figures, e.g. a sort: as wide as the button or the text. */
 .table-select-menu.plain {
@@ -325,7 +318,7 @@
 .player-name {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 .player-name > img {
@@ -350,8 +343,8 @@
   object-fit: cover;
 }
 .matches .match-face {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
 }
 /* A choice with a picture, e.g. a player. */
 .table-select .choice-icon {
@@ -369,19 +362,21 @@
 
 /* The data of a chart as a table (ui/chart-table.tsx), closed by default. */
 .chart-table {
-  margin-top: 6px;
-  font-size: 12px;
+  margin-top: 8px;
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
   color: var(--muted);
 }
 .chart-table summary {
   width: fit-content;
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 .chart-table table {
   margin-top: 8px;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
 }
 .chart-table caption {
   text-align: left;
@@ -402,30 +397,31 @@
 .session-people {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
+  gap: 4px 16px;
 }
 
 /* Phone: a table as a ranked list (ui/table.tsx). */
 .ranked {
-  margin-top: 10px;
+  margin-top: 8px;
 }
 .ranked-by {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   margin-inline: -16px;
-  padding: 2px 16px 10px;
+  padding: 4px 16px 8px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .ranked-by button {
   flex: none;
   gap: 4px;
-  min-height: 38px;
-  padding: 0 13px;
+  min-height: 40px;
+  padding: 0 16px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -448,32 +444,34 @@
 .ranked-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 52px;
+  gap: 8px;
+  min-height: 56px;
 }
 .ranked-name {
   flex: 1;
   min-width: 0;
-  padding: 6px 0;
+  padding: 8px 0;
   font-weight: 550;
   overflow-wrap: anywhere;
 }
 .ranked-name .link {
   color: var(--text);
-  font-size: 14px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
   text-align: left;
 }
 .ranked-value {
   flex: none;
   max-width: 58%;
   text-align: right;
-  font-size: 15px;
+  font-size: var(--text-md);
+  line-height: var(--line-md);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .ranked-value .link {
   min-width: 32px;
-  min-height: 44px;
+  min-height: 48px;
   font-size: inherit;
 }
 .ranked-value .a-meter span {
@@ -481,9 +479,9 @@
 }
 .ranked-open {
   flex: none;
-  width: 44px;
-  height: 44px;
-  margin: 0 -12px 0 -8px;
+  width: 48px;
+  height: 48px;
+  margin: 0 -16px 0 -8px;
   color: var(--muted);
 }
 .ranked-open svg {
@@ -495,24 +493,31 @@
 .ranked dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 14px;
-  padding: 2px 0 14px;
+  gap: 8px 16px;
+  padding: 4px 0 16px;
 }
 .ranked dd {
-  font-size: 14px;
+  font-size: var(--text-sm);
+  line-height: var(--line-sm);
   font-weight: 550;
   font-variant-numeric: tabular-nums;
 }
 .ranked dd .a-meter span {
-  width: 60px;
+  width: 64px;
 }
 .ranked .sub-row {
-  margin-left: 14px;
-  padding-left: 14px;
+  margin-left: 16px;
+  padding-left: 16px;
   border-left: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 @media (max-width: 760px) {
+  /* Two figures on a row: the next smaller size keeps a long value whole. */
+  .stat-row .stat b,
+  .stat-row .stat b .link {
+    font-size: var(--text-xl);
+    line-height: var(--line-xl);
+  }
   /* The page scrolls, not the table. */
   .shell .table-box {
     max-height: none;
@@ -528,8 +533,8 @@
   .shell .stacked tbody tr {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 14px;
-    padding: 14px 0;
+    gap: 8px 16px;
+    padding: 16px 0;
     border-top: 1px solid var(--border);
   }
   .shell .stacked tbody tr :is(th, td) {
@@ -542,14 +547,16 @@
   }
   .shell .stacked tbody tr > :first-child {
     grid-column: 1 / -1;
-    font-size: 15px;
+    font-size: var(--text-md);
+    line-height: var(--line-md);
     font-weight: 600;
   }
   .shell .stacked td[data-label]::before {
     content: attr(data-label);
     display: block;
     color: var(--muted);
-    font-size: 12px;
+    font-size: var(--text-xs);
+    line-height: var(--line-xs);
     font-weight: 400;
   }
 }
@@ -562,16 +569,16 @@
   position: sticky;
   top: calc(var(--bar, 0px) + 8px);
   z-index: 20;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 .offline-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 6px 14px;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: var(--active);
   color: var(--text);
 }

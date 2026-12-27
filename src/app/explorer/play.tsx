@@ -16,7 +16,8 @@ import { partsOf } from "@/domain/scores";
 import { assignCells } from "@/domain/explorer";
 import type { Play, PlayExtras, Standing } from "@/domain/preview";
 import { Art } from "../art";
-import { duration, LinkTo, useExplorer } from "./shared";
+import { CoverLight } from "../stage";
+import { duration, LinkTo, PlayOutcome, useExplorer } from "./shared";
 
 const Changes = dynamic(
   () => import("../analytics/rankings").then((m) => m.Changes),
@@ -387,11 +388,13 @@ export function PlayDetails({
         </button>
       )}
       <article className="identity">
-        <Art game={play.game} />
+        <CoverLight game={play.game} />
+        <Art game={play.game} large />
         <div>
           <h2>
             <LinkTo kind="games" item={play.game} />
           </h2>
+          <PlayOutcome play={play} score />
           {!!boards.length && (
             <ul className="play-boards" aria-label="Board and variant">
               {boards.map((b) => (
