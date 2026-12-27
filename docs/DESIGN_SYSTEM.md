@@ -1,11 +1,45 @@
 # Design system
 
-A dense, calm analytics workspace on the desktop, and an app for one thumb on the phone. Both must work with a keyboard and a screen reader. The covers give the color. Use space and alignment before decoration.
+Glass over ambient light. The covers give the color, the numbers have the attention, and the rest is quiet. It is a workspace on the desktop and an app for one thumb on the phone. Both must work with a keyboard and a screen reader.
+
+The tokens are in `src/app/styles/tokens.css`. `tests/design.test.mjs` checks the scales, the fixed colors, the glass rule and the contrast of each theme.
+
+## Layers
+
+| Layer | What | Token |
+| --- | --- | --- |
+| 0 Ambient | Three soft lights in the colors of the theme, fixed behind the page | `--light-1..3` |
+| 1 Stage | The light of a cover, over the full width, on Home and on a game | `--stage-power`, `--stage-dim` |
+| 2 Card | `article`, tiles, covers | `--glass-card` |
+| 3 Floating | Sidebar, top bar, phone bars | `--glass-float` |
+| 4 Overlay | Dialogs, menus, select lists | `--glass-overlay` |
+
+- **A card has no `backdrop-filter`.** The filter makes a stacking context, and then the next card covers an open list. The light behind a card is already soft, so a tint is sufficient.
+- `--surface` is opaque. Use it only for parts that cover content that scrolls below them, such as a sticky table head.
+- On a card, use `--glass-control` for a control and `--well` for a part that is lower, such as a track or a field in a dialog.
+- Text directly on the stage is `--text` or `--stage-muted`. `--muted` and `--accent` are too weak there.
+- `Stage` and `CoverLight` are in `src/app/stage.tsx`. The header of a play has its own `CoverLight`.
+- Users who ask for less transparency get opaque layers.
+
+## Scales
+
+- **Space:** steps of 8 px. 4 px is only for gaps inside a control.
+- **Type:** `--text-xs` to `--text-4xl` (12, 14, 16, 20, 24, 32, 48, 64), each with its `--line-*`. Always set both.
+- **Radius:** `--radius-sm` for a control, `--radius-md` for a card, `--radius-lg` for a floating panel or a dialog, `--radius-full` for a pill.
+
+## Hierarchy
+
+- Each page has one largest item: the last play on Home, the name on the page of a game, player or location, and the page title on the other pages.
+- Then the figures (32 px, with a label of 12 px), then the details.
+- Only one `.primary` button shows on a page. "Open backup" is primary only with the sample data.
+- The last play on Home obeys the period and the filters. It is not a dashboard card, so it is not in the saved layouts.
+- The `h1` of a game, player or location is for screen readers. The same name shows in the content as `.hero-title`.
 
 ## Colors and type
 
-- Five themes: Dark, Light, Ember, Lagoon and Sand. The colors are variables in `src/app/globals.css`. Never write a fixed color in a component, and check each change in all themes.
+- Five themes: Dark, Light, Ember, Lagoon and Sand. Never write a fixed color in a component, and check each change in all themes.
 - `--accent` is for text and focus, `--brand` for filled controls and chart marks, `--brand-ink` for text on `--brand`. `--period-then` is only for the compared period.
+- `--tone-1..6` are for players, teams, roles and chart slices. `--gain`, `--decline` and `--gold` are for results.
 - Text contrast is at least 4.5:1. Do not show meaning with color only.
 - The font is Geist Sans. Icons are from Lucide.
 - The logo exists in `logo.tsx` (theme colors), `icon.svg`, `favicon.ico`, `apple-icon.png` and the three files in `public/icons/`. If you change one, change all.
@@ -28,7 +62,7 @@ A dense, calm analytics workspace on the desktop, and an app for one thumb on th
 - **Panels:** each dialog and each `TableSelect` opens from the bottom. Use `Modal`. Do not make a menu that floats over the page.
 - **Tables:** `DataTable` becomes a list that shows one value at a time. For a `Table`, set `stacked` and give each cell a `data-label`. Only the score sheet and the opponent matrix scroll sideways.
 - No action can depend on hover. Each swipe has a button that does the same.
-- A control is at least 44 px high, or 36 px in a group. The text of a field is 16 px, because iOS zooms in on smaller text.
+- A control is at least 48 px high, or 40 px in a group. The text of a field is 16 px, because iOS zooms in on smaller text.
 
 ## Use these components
 
@@ -45,7 +79,7 @@ A dense, calm analytics workspace on the desktop, and an app for one thumb on th
 
 - The boards and the variant of a play show as labels below the game name. The notes show directly below the header.
 - A long name wraps. It never goes over a value.
-- Show whole covers, without cropping. Without a cover, show the generated art.
+- Show whole covers, without cropping. Only the light of a cover is cropped. Without a cover, show the generated art.
 - A block without data does not show on a game page.
 - An empty state says why it is empty and gives the next action, such as "clear filters".
 - Show 0 only when the value is known to be 0.
