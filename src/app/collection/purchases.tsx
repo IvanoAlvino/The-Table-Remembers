@@ -142,8 +142,9 @@ export function Copies({ data }: Props) {
       )}
       <h2>Cost statistics · {found.length}</h2>
       <p>
-        Only plays linked to this copy count, across all dates. Hourly cost uses
-        recorded minutes. A dash marks an unavailable value.{" "}
+        Only plays linked to this copy count, across all dates. For a single
+        copy, use as an expansion also counts. Hourly cost uses recorded
+        minutes. A dash marks an unavailable value.{" "}
         {sort.startsWith("Highest") &&
           "Prices are ranked within each currency."}
       </p>

@@ -33,13 +33,15 @@ function divide(value: bigint, denominator: number) {
   return (value + units / 2n) / units;
 }
 // The plays of one copy. A game with a single copy also gets the plays that
-// name no copy, because only that copy can have been played.
+// name no copy, because only that copy can have been played. The same is true
+// for its uses as an expansion: there, the copy of the play is the base game's.
 export function copyPlays(game: Game, copy: Copy, plays: Play[]) {
   const only = (game.copies?.length ?? 0) === 1;
   return plays.filter(
     (p) =>
-      p.game.id === game.id &&
-      (p.copyUuid === copy.uuid || (only && !p.copyUuid)),
+      p.game.id === game.id
+        ? p.copyUuid === copy.uuid || (only && !p.copyUuid)
+        : only && !!p.expansions?.some((g) => g.id === game.id),
   );
 }
 export function costs(copy: Copy, linked: Play[]) {

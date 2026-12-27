@@ -51,6 +51,7 @@ Wins divided by competitive plays with a known result.
 - **Utilization:** owned titles with a play, divided by owned titles. Use as an expansion counts.
 - Never add different currencies. A missing price is unknown, and a price of 0 is free.
 - Cost per play uses only plays linked to that copy, across all dates.
+- A game with one copy also gets the plays that name no copy, and its uses as an expansion. BG Stats records the copy of the base game only, so with two or more copies of an expansion, its uses link to none.
 - **Inactive:** no play for 365 days, by default.
 - **Underplayed:** the top quarter of your ratings, with ties, and at most 5 plays by default.
 

@@ -48,7 +48,7 @@ const data = (games, history = [], selection = history, patch = {}) =>
     ...patch,
   });
 
-test("ownership counts titles once and keeps expansion-only uses distinct from copy links", () => {
+test("ownership counts titles once and links expansion uses to the only copy", () => {
   const plays = [play("match", { expansions: [expansion, expansion] })];
   const games = [base, expansion, game(3)];
   const result = data(games, plays);
@@ -58,7 +58,7 @@ test("ownership counts titles once and keeps expansion-only uses distinct from c
   assert.equal(result.titles[1].primary.length, 0);
   assert.equal(result.titles[1].expansions.length, 1);
   assert.equal(result.titles[1].all.length, 1);
-  assert.equal(result.titles[1].copies[0].linked.length, 0);
+  assert.equal(result.titles[1].copies[0].linked.length, 1);
   assert.equal(result.utilization, 2 / 3);
   const dashboard = utilization(games, plays, [], keyFor);
   assert.equal(
@@ -101,6 +101,22 @@ test("lifetime copy cost excludes ignored, duplicate, unrelated and unlinked pla
   assert.equal(two.perPlay, undefined);
   assert.equal(result.utilization, 0);
   assert.equal(result.lists["Never played"].length, 0);
+});
+test("a use as an expansion counts for the cost only when the expansion has one copy", () => {
+  const priced = (copies) => game(2, { expansion: true, copies });
+  const jagged = priced([copy("x", { price: "60" })]);
+  const plays = (g) => [
+    play("a", { expansions: [g] }),
+    play("b", { expansions: [g], copyUuid: undefined }),
+    play("c"),
+  ];
+  const [single] = data([jagged], plays(jagged)).copies;
+  assert.equal(single.linked.length, 2);
+  assert.equal(single.perPlay, 30000000n);
+  // With two copies, the app cannot know which one was on the table.
+  const twice = priced([copy("x", { price: "60" }), copy("y")]);
+  for (const c of data([twice], plays(twice)).copies)
+    assert.equal(c.linked.length, 0);
 });
 test("per hour uses positive recorded minutes and reports coverage", () => {
   const priced = copy("one", { price: "24" });
@@ -207,7 +223,7 @@ test("normalized Android copies and expansion links support local insights witho
   assert.equal(result.utilization, 1);
   assert.equal(result.spend.free, 1);
   assert.equal(result.copies[0].perPlay, 7250000n);
-  assert.equal(result.copies[1].perPlay, undefined);
+  assert.equal(result.copies[1].perPlay, 0n);
   assert.equal(result.copies[0].copy.acquired, "2024-01-03");
 });
 
