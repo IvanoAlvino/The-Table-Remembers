@@ -1,6 +1,7 @@
 // Makes all icon files from one drawing: node scripts/icons.mjs
 // src/app/logo.tsx has the same two shapes in the colors of the theme.
-import { writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const left =
@@ -75,6 +76,22 @@ await writeFile(
   ),
 );
 await writeFile(file("src/app/apple-icon.png"), await png(apple, 180));
-await writeFile(file("public/icons/192.png"), await png(app, 192));
-await writeFile(file("public/icons/512.png"), await png(app, 512));
-await writeFile(file("public/icons/maskable.png"), await png(maskable, 512));
+
+// An installed app gets a new icon only when the URL of the icon changes, so
+// the manifest has a hash of each image. The URL of the manifest must not change.
+const manifest = file("public/manifest.webmanifest");
+let text = await readFile(manifest, "utf8");
+for (const [name, svg, size] of [
+  ["192", app, 192],
+  ["512", app, 512],
+  ["maskable", maskable, 512],
+]) {
+  const data = await png(svg, size);
+  await writeFile(file(`public/icons/${name}.png`), data);
+  const hash = createHash("sha256").update(data).digest("hex").slice(0, 8);
+  text = text.replace(
+    new RegExp(`/icons/${name}\\.png[^"]*`),
+    `/icons/${name}.png?v=${hash}`,
+  );
+}
+await writeFile(manifest, text);

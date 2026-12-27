@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 
@@ -196,3 +197,16 @@ for (const [name, theme] of Object.entries(themes))
       check(text, "--hover", [get("--hover").rgb]);
     assert.deepEqual([...new Set(failures)], []);
   });
+
+test("the URL of each app icon has the hash of its image", async () => {
+  const folder = new URL("../public/", import.meta.url);
+  const { icons } = JSON.parse(
+    await readFile(new URL("manifest.webmanifest", folder), "utf8"),
+  );
+  for (const { src } of icons) {
+    const [path, version] = src.split("?v=");
+    const data = await readFile(new URL("." + path, folder));
+    const hash = createHash("sha256").update(data).digest("hex").slice(0, 8);
+    assert.equal(version, hash, path + ": run node scripts/icons.mjs");
+  }
+});
