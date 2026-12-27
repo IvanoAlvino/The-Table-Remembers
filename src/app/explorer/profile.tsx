@@ -6,7 +6,7 @@ import {
   keyFor,
   numberText,
 } from "@/domain/workspace";
-import { coopNote, yearRows, type YearRow } from "@/domain/profile";
+import { coopResult, yearRows, type YearRow } from "@/domain/profile";
 import {
   byFrequency,
   totals,
@@ -101,14 +101,24 @@ function PlayerGames({ player, history }: { player: Player; history: Play[] }) {
       // Without a counted play a 0 reads as a loss.
       cell: (r) => {
         if (r.t) return r.t.wins;
-        const note = r.game && coopNote(r.plays);
-        return note ? <small className="not-counted">{note}</small> : "—";
+        const coop = r.game && coopResult(r.plays);
+        return coop ? <small className="not-counted">{coop.note}</small> : "—";
       },
     },
     {
       label: "Win rate",
+      // A rate that is not counted has no place in the order: it comes last.
       sort: (r) => r.t?.rate,
-      cell: (r) => <Meter rate={r.t?.rate} />,
+      cell: (r) => {
+        const coop = !r.t && r.game && coopResult(r.plays);
+        return coop ? (
+          <div className="uncounted-rate" title={coop.note}>
+            <Meter rate={coop.rate} />
+          </div>
+        ) : (
+          <Meter rate={r.t?.rate} />
+        );
+      },
     },
     {
       label: "Adjusted wins",

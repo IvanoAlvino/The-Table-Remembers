@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  coopNote,
+  coopResult,
   yearRows,
   directoryRows,
   players,
@@ -80,8 +80,19 @@ test("directory rows of locations have no win rate", () => {
 });
 test("a cooperative game says that its wins are not counted", () => {
   const coop = (rank) => play("x", "2026-12-20", [rank, rank], { coop: true });
-  assert.equal(coopNote([coop(1), coop(1)]), "2 co-op wins · not counted");
-  assert.equal(coopNote([coop(1), coop(2)]), "1 co-op win · not counted");
-  assert.equal(coopNote([coop(2)]), "Co-op · not counted");
-  assert.equal(coopNote([play("y", "2026-12-20", [1, 2])]), undefined);
+  assert.deepEqual(coopResult([coop(1), coop(1)]), {
+    note: "2 co-op wins · not counted",
+    rate: 1,
+  });
+  assert.deepEqual(coopResult([coop(1), coop(2)]), {
+    note: "1 co-op win · not counted",
+    rate: 0.5,
+  });
+  assert.deepEqual(coopResult([coop(2)]), {
+    note: "Co-op · not counted",
+    rate: 0,
+  });
+  const unknown = { ...coop(1), results: [] };
+  assert.equal(coopResult([unknown]).rate, undefined);
+  assert.equal(coopResult([play("y", "2026-12-20", [1, 2])]), undefined);
 });

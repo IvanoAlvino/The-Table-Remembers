@@ -1970,6 +1970,15 @@ dialog.play-popup .identity {
   font-weight: 400;
 }
 
+/* Gray, not transparent: the text keeps its contrast in all themes. */
+.uncounted-rate {
+  color: var(--muted);
+  font-weight: 400;
+}
+.uncounted-rate .a-meter i {
+  background: color-mix(in srgb, var(--muted) 55%, transparent);
+}
+
 /* Directory rows: short facts between the name and the arrow. */
 .directory-facts {
   display: flex;

@@ -23,17 +23,17 @@ function record(plays: Play[], player: Player): Tally {
 }
 
 /**
- * Why the wins of a cooperative game are not in the win rate, or nothing
- * when the plays have no cooperative play.
+ * The result of the party in a cooperative game, which is not in the win rate
+ * of the player. Nothing when the plays have no cooperative play.
  */
-export function coopNote(plays: Play[]) {
+export function coopResult(plays: Play[]) {
   const party = plays.filter((p) => p.coop);
   if (!party.length) return;
-  const { wins } = cooperative(party);
-  return (
+  const { wins, losses } = cooperative(party);
+  const note =
     (wins ? wins + " co-op " + (wins === 1 ? "win" : "wins") : "Co-op") +
-    " · not counted"
-  );
+    " · not counted";
+  return { note, rate: wins + losses ? wins / (wins + losses) : undefined };
 }
 
 export type YearRow = {
