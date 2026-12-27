@@ -8,7 +8,7 @@ A self-hosted web dashboard for your [BG Stats](https://www.bgstatsapp.com) data
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/home-light.webp">
-  <img src="docs/screenshots/home-dark.webp" alt="Home page with key figures, an activity chart, the most played games and a calendar of plays">
+  <img src="docs/screenshots/home-dark.webp" alt="Home page with the last play, key figures, an activity chart and the most played games">
 </picture>
 
 ## Features
