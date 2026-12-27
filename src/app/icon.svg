@@ -1,17 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="g" x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#a293ff"/>
-      <stop offset="1" stop-color="#5b3fd6"/>
-    </linearGradient>
+    <linearGradient id="night" x2="0" y2="1"><stop stop-color="#2a2466"/><stop offset="1" stop-color="#12122e"/></linearGradient>
+    <radialGradient id="violet" gradientUnits="userSpaceOnUse" cx="120" cy="60" r="360"><stop stop-color="#6f55f0" stop-opacity="0.8"/><stop offset="1" stop-color="#6f55f0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blue" gradientUnits="userSpaceOnUse" cx="480" cy="250" r="300"><stop stop-color="#1f7fc4" stop-opacity="0.35"/><stop offset="1" stop-color="#1f7fc4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pink" gradientUnits="userSpaceOnUse" cx="150" cy="520" r="300"><stop stop-color="#b2449c" stop-opacity="0.4"/><stop offset="1" stop-color="#b2449c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="left" gradientUnits="userSpaceOnUse" x1="256" y1="104" x2="136" y2="424"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#b9adff"/></linearGradient>
+    <linearGradient id="right" gradientUnits="userSpaceOnUse" x1="256" y1="104" x2="376" y2="424"><stop stop-color="#a899ff"/><stop offset="1" stop-color="#7a60f0"/></linearGradient>
   </defs>
-  <path d="M32 61C24 50 9 40 9 25A23 23 0 0 1 55 25C55 40 40 50 32 61Z" fill="url(#g)"/>
-  <rect x="19" y="12" width="26" height="26" rx="6" fill="#fff"/>
-  <g fill="#5b3fd6">
-    <circle cx="25.5" cy="18.5" r="2.9"/>
-    <circle cx="38.5" cy="18.5" r="2.9"/>
-    <circle cx="32" cy="25" r="2.9"/>
-    <circle cx="25.5" cy="31.5" r="2.9"/>
-    <circle cx="38.5" cy="31.5" r="2.9"/>
+  <rect width="512" height="512" rx="112" fill="url(#night)"/>
+  <rect width="512" height="512" rx="112" fill="url(#violet)"/>
+  <rect width="512" height="512" rx="112" fill="url(#blue)"/>
+  <rect width="512" height="512" rx="112" fill="url(#pink)"/>
+  <g transform="translate(256 256) scale(1.28) translate(-256 -264)">
+    <path d="M256 104V352L282 408C287 419 294 424 306 424H360C380 424 390 410 382 392C370 368 348 340 340 308C398 308 424 300 424 276C424 240 366 212 317 199C321 190 324 180 324 168C324 132 296 104 256 104Z" fill="url(#right)"/>
+    <path d="M256 104V352L230 408C225 419 218 424 206 424H152C132 424 122 410 130 392C142 368 164 340 172 308C114 308 88 300 88 276C88 240 146 212 195 199C191 190 188 180 188 168C188 132 216 104 256 104Z" fill="url(#left)"/>
   </g>
 </svg>

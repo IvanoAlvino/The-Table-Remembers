@@ -205,6 +205,9 @@ footer {
   width: 40px;
   height: 40px;
   flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--brand), var(--brand-strong));
+  fill: var(--brand-ink);
 }
 aside nav {
   margin-top: 8px;

@@ -42,7 +42,7 @@ The tokens are in `src/app/styles/tokens.css`. `tests/design.test.mjs` checks th
 - `--tone-1..6` are for players, teams, roles and chart slices. `--gain`, `--decline` and `--gold` are for results.
 - Text contrast is at least 4.5:1. Do not show meaning with color only.
 - The font is Geist Sans. Icons are from Lucide.
-- The logo exists in `logo.tsx` (theme colors), `icon.svg`, `favicon.ico`, `apple-icon.png` and the three files in `public/icons/`. If you change one, change all.
+- The logo is a meeple (the games) that folds in the middle like a map (the atlas). `logo.tsx` shows it in the theme colors. `node scripts/icons.mjs` makes `icon.svg`, `favicon.ico`, `apple-icon.png` and the three files in `public/icons/`. If you change the shape, change it in both files.
 
 ## Where things go
 
