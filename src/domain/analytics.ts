@@ -1,4 +1,4 @@
-import { contest, mission } from "./contests.ts";
+import { contest } from "./contests.ts";
 import type { Game, Player, Play } from "./preview";
 import type { Metric, Compare } from "./layout";
 import type { Filters } from "./workspace";
@@ -81,8 +81,6 @@ export function measures(
   rows: Play[],
   person: Player | undefined,
   first: Set<Play>,
-  /** Count cooperative plays with a known result in the win rate. */
-  coop = false,
 ): Record<Metric, Measure> {
   const known = rows.filter((p) => p.minutes > 0);
   const minutes = known.reduce((sum, p) => sum + p.minutes, 0);
@@ -118,17 +116,6 @@ export function measures(
       if (winners.length > 1) tied.push(p);
     }
   }
-  let missions = 0;
-  if (coop)
-    for (const p of personal) {
-      const won = p.coop ? mission(p) : undefined;
-      if (won === undefined) continue;
-      missions++;
-      resolved.push(p);
-      if (won) wins.push(p);
-    }
-  // The list behind the figure keeps the order of the plays.
-  const won = new Set(wins);
   const metric = (value: number | null, rows: Play[], note: string) => ({
     value,
     rows,
@@ -184,11 +171,10 @@ export function measures(
     winRate: person
       ? metric(
           resolved.length ? (wins.length / resolved.length) * 100 : null,
-          rows.filter((p) => won.has(p)),
+          wins,
           winsText(wins.length, resolved.length) +
             " · " +
-            plural(tied.length, "shared win") +
-            (missions ? " · " + missions + " co-op" : ""),
+            plural(tied.length, "shared win"),
         )
       : unavailable,
   };

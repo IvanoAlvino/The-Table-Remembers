@@ -106,51 +106,6 @@ test("personal win rate reports shared wins and excludes unknown, conflicting, t
   assert.deepEqual(m.rows, [tie]);
   assert.equal(m.note, "1 win out of 2 games · 1 shared win");
 });
-test("the win rate counts cooperative plays only when the card asks for them", () => {
-  const coop = (id, mine, other, patch) =>
-    play(id, {
-      coop: true,
-      results: [
-        { player: me, winner: mine },
-        { player: friend, winner: other },
-      ],
-      ...patch,
-    });
-  const won = coop(1, true, true),
-    solo = play(2, {
-      coop: true,
-      players: [me],
-      results: [{ player: me, winner: true }],
-    }),
-    loss = play(3, { winners: [friend] });
-  const rows = [
-    won,
-    loss,
-    solo,
-    coop(4, false, false),
-    coop(5, undefined, undefined),
-    coop(6, true, true, { players: [friend] }),
-  ];
-  const rate = (on) => measures(rows, me, new Set(), on).winRate;
-  assert.equal(rate(false).value, 0);
-  assert.equal(rate(true).value, 50);
-  assert.deepEqual(rate(true).rows, [won, solo]);
-  assert.equal(
-    rate(true).note,
-    "2 wins out of 4 games · 0 shared wins · 3 co-op",
-  );
-});
-test("a saved layout keeps the co-op choice, and older layouts stay valid", () => {
-  const { data } = initialDashboard();
-  assert.ok(dashboardSchema.safeParse(data).success);
-  const next = structuredClone(data);
-  next.layouts[0].widgets.find((w) => w.kind === "winRate").coop = true;
-  const saved = dashboardSchema.parse(next);
-  assert.equal(
-    saved.layouts[0].widgets.find((w) => w.kind === "winRate").coop,
-    true,
-  );
-});
 test("utilization counts an owned title once across copies and includes linked expansion uses", () => {
   const owned = { status: ["Owned"] };
   const a = play(1, { expansions: [{ id: 2 }] }),
@@ -296,6 +251,12 @@ test("saved layouts drop the retired challenge pace widget", () => {
   assert.ok(!parsed.layouts[0].widgets.some((w) => w.kind === "goals"));
   assert.ok(!parsed.layouts[0].desktop.some((w) => w.id === "pace"));
   assert.equal(parsed.layouts[0].widgets.length, layout.widgets.length);
+});
+test("saved layouts drop the retired co-op choice of a widget", () => {
+  const data = initialDashboard().data;
+  const old = structuredClone(data);
+  old.layouts[0].widgets.find((w) => w.kind === "winRate").coop = true;
+  assert.deepEqual(dashboardSchema.parse(old), data);
 });
 test("saved layouts drop retired companions widgets", () => {
   const data = initialDashboard().data;

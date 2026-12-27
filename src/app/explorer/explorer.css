@@ -1963,6 +1963,13 @@ dialog.play-popup .identity {
   background: color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
+/* A co-op win that is not in the win rate. */
+.not-counted {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
 /* Directory rows: short facts between the name and the arrow. */
 .directory-facts {
   display: flex;

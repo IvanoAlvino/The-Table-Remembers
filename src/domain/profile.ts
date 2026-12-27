@@ -6,7 +6,7 @@ import {
   tally,
   type Tally,
 } from "./contests.ts";
-import type { Game, Play, Player } from "./preview";
+import type { Play, Player } from "./preview";
 
 const sum = (plays: Play[]) => ({
   games: new Set(plays.map((p) => p.game.id)).size,
@@ -22,46 +22,18 @@ function record(plays: Play[], player: Player): Tally {
   );
 }
 
-export type GameRow = {
-  game: Game;
-  plays: Play[];
-  /** Nothing when no play has a counted result. */
-  result?: { wins: number; rate?: number; adjusted?: number };
-};
 /**
- * One row for each game of the player, most plays first. A cooperative game
- * has the result of the party, as on the game page. It has no adjusted wins,
- * because there is no opponent to share the win with.
+ * Why the wins of a cooperative game are not in the win rate, or nothing
+ * when the plays have no cooperative play.
  */
-export function gameRows(plays: Play[], player: Player): GameRow[] {
-  return [...groupBy(plays, (p) => p.game.id).values()]
-    .sort((a, b) => b.length - a.length)
-    .map((group) => {
-      const party = group.filter((p) => p.coop && !p.ignored);
-      if (party.length) {
-        const { wins, losses } = cooperative(party);
-        const decided = wins + losses;
-        return {
-          game: group[0].game,
-          plays: group,
-          result: decided ? { wins, rate: wins / decided } : undefined,
-        };
-      }
-      const result = record(group, player);
-      return {
-        game: group[0].game,
-        plays: group,
-        result: result.resolved ? result : undefined,
-      };
-    });
-}
-
-/** The total with the cooperative plays. Nothing without a known result. */
-export function totalWithCoop(plays: Play[], total: Tally): GameRow["result"] {
-  const { wins, losses } = cooperative(plays.filter((p) => p.coop));
-  if (!wins && !losses) return;
-  const all = total.wins + wins;
-  return { wins: all, rate: all / (total.resolved + wins + losses) };
+export function coopNote(plays: Play[]) {
+  const party = plays.filter((p) => p.coop);
+  if (!party.length) return;
+  const { wins } = cooperative(party);
+  return (
+    (wins ? wins + " co-op " + (wins === 1 ? "win" : "wins") : "Co-op") +
+    " · not counted"
+  );
 }
 
 export type YearRow = {

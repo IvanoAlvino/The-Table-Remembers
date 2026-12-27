@@ -6,13 +6,7 @@ import {
   keyFor,
   numberText,
 } from "@/domain/workspace";
-import {
-  gameRows,
-  totalWithCoop,
-  yearRows,
-  type GameRow,
-  type YearRow,
-} from "@/domain/profile";
+import { coopNote, yearRows, type YearRow } from "@/domain/profile";
 import {
   byFrequency,
   totals,
@@ -27,6 +21,8 @@ import {
   groupBy,
   individual,
   tally,
+  winRates,
+  type Tally,
 } from "@/domain/contests";
 import { winsText } from "@/domain/analytics";
 import { Evidence, Meter, useFormat } from "../analytics/shared";
@@ -72,20 +68,17 @@ function PlayerGames({ player, history }: { player: Player; history: Play[] }) {
   const mine = individual(history.map(contest)).filter(
     (r) => r.member.player.id === player.id,
   );
+  const rates = winRates(mine, (r) => r.play.game.id);
+  const games = [...groupBy(history, (p) => p.game.id).values()].sort(
+    (a, b) => b.length - a.length,
+  );
   const total = tally(mine);
-  const withCoop = totalWithCoop(history, total);
-  type Row = {
-    game?: Game;
-    /** The name of a row that is not a game. */
-    label?: string;
-    plays: Play[];
-    t?: GameRow["result"];
-  };
+  type Row = { game?: Game; plays: Play[]; t?: Tally };
   const columns: Column<Row>[] = [
     {
       label: "Game",
       sort: (r) => r.game?.name,
-      cell: ({ game, label }) =>
+      cell: ({ game }) =>
         game ? (
           <button
             className="link"
@@ -94,7 +87,7 @@ function PlayerGames({ player, history }: { player: Player; history: Play[] }) {
             {game.name}
           </button>
         ) : (
-          label
+          "All games"
         ),
     },
     {
@@ -102,8 +95,16 @@ function PlayerGames({ player, history }: { player: Player; history: Play[] }) {
       sort: (r) => r.plays.length,
       cell: (r) => <Evidence title={player.name + " · plays"} rows={r.plays} />,
     },
-    // No counted play (for example only solo): a dash, because 0 reads as a loss.
-    { label: "Wins", sort: (r) => r.t?.wins, cell: (r) => r.t?.wins ?? "—" },
+    {
+      label: "Wins",
+      sort: (r) => r.t?.wins,
+      // Without a counted play a 0 reads as a loss.
+      cell: (r) => {
+        if (r.t) return r.t.wins;
+        const note = r.game && coopNote(r.plays);
+        return note ? <small className="not-counted">{note}</small> : "—";
+      },
+    },
     {
       label: "Win rate",
       sort: (r) => r.t?.rate,
@@ -113,9 +114,7 @@ function PlayerGames({ player, history }: { player: Player; history: Play[] }) {
       label: "Adjusted wins",
       sort: (r) => r.t?.adjusted,
       cell: ({ t }) =>
-        t?.adjusted === undefined
-          ? "—"
-          : (t.adjusted > 0 ? "+" : "") + num(t.adjusted),
+        t ? (t.adjusted > 0 ? "+" : "") + num(t.adjusted) : "—",
     },
     {
       label: "Last played",
@@ -127,29 +126,20 @@ function PlayerGames({ player, history }: { player: Player; history: Play[] }) {
     <article className="analytics">
       <h2>Win rate by game</h2>
       <p>
-        A shared win counts as a win. A co-op game shows the wins of the party.
-        All games leaves out co-op results. Team plays and other solo plays
-        count in Plays only. Select a game to compare all its players.
+        Individual competitive plays. A shared win counts as a win. Team, co-op
+        and solo plays count in Plays only. Select a game to compare all its
+        players.
       </p>
       <DataTable
         name="Win rate by game"
         columns={columns}
-        pinned={[
-          {
-            label: "All games",
-            plays: history,
-            t: total.resolved ? total : undefined,
-          },
-          ...(withCoop
-            ? [{ label: "All games with co-op", plays: history, t: withCoop }]
-            : []),
-        ]}
-        rows={gameRows(history, player).map(({ game, plays, result }) => ({
-          game,
+        pinned={[{ plays: history, t: total.resolved ? total : undefined }]}
+        rows={games.map((plays) => ({
+          game: plays[0].game,
           plays,
-          t: result,
+          t: rates.get(plays[0].game.id)?.total,
         }))}
-        rowKey={(r) => r.game?.id ?? r.label!}
+        rowKey={(r) => r.game?.id ?? "all"}
         rowClass={(r) => (r.game ? undefined : "total-row")}
       />
     </article>

@@ -129,16 +129,20 @@ const text = z
   .trim()
   .max(48)
   .regex(/^[^\x00-\x1f]*$/);
-const widgetSchema = z.strictObject({
+const widgetFields = z.strictObject({
   id,
   kind: z.enum(Object.keys(titles) as [Kind, ...Kind[]]),
   title: text,
   hidden: z.boolean(),
   limit: z.int().min(1).max(12),
   pin: filtersSchema.optional(),
-  /** Only for the win rate: count cooperative plays too. */
-  coop: z.boolean().optional(),
 });
+// "coop" was a choice of the win rate card. Saved layouts drop it on load.
+const widgetSchema = z.preprocess((raw): unknown => {
+  if (!raw || typeof raw !== "object" || !("coop" in raw)) return raw;
+  const { coop: _, ...rest } = raw;
+  return rest;
+}, widgetFields);
 const placements = (max: number) =>
   z
     .array(z.strictObject({ id, span: z.int().min(Math.min(3, max)).max(max) }))

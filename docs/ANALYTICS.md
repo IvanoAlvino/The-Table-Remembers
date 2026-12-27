@@ -26,8 +26,7 @@ Wins divided by competitive plays with a known result.
 
 - A shared win counts as one win for each winner.
 - Solo, team and cooperative plays, and plays with an NPC or an anonymous player, do not count. The page of one game is the exception: your record there includes solo, NPC and team plays.
-- "Win rate by game" on a player page shows the party result for a cooperative game. The "All games" row leaves it out. The "All games with co-op" row includes it.
-- The "My win rate" card can count cooperative plays with a known result. The choice belongs to the card and is off by default. Each choice agrees with one of these two rows.
+- "Win rate by game" writes "2 co-op wins · not counted" for a cooperative game, because a 0 reads as a loss.
 - Conflicting results do not count, and the app shows the reason.
 - A cooperative play is won when all people won and no NPC won. It is lost when each person is recorded as "not a winner". Other cases are unknown, and they end a streak.
 - **Adjusted wins:** a win shared by k players gives 1/k. Subtract 1/n for each play with n sides.
