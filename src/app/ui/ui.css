@@ -314,19 +314,29 @@
   min-width: 100%;
 }
 
-/* The picture of a player before the name. Without a picture, only the name shows. */
+/* The picture of a player before the name. Without a picture, the first letter shows. */
 .player-name {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
 }
-.player-name > img {
+.player-name > :is(img, i) {
   flex: none;
   width: 20px;
   height: 20px;
   border-radius: 50%;
   object-fit: cover;
+}
+.player-name > i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: var(--text-xs);
+  line-height: 1;
+  font-weight: 600;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 20%, var(--surface));
 }
 /* A picture covers the initials in a player bubble. */
 .people-stack i,

@@ -1,5 +1,10 @@
 "use client";
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { Camera } from "lucide-react";
 import { avatarUrl, cropBox } from "@/domain/avatar";
 import type { Player } from "@/domain/preview";
@@ -29,13 +34,17 @@ function usePicture(player?: Player) {
   return uuid && version ? avatarUrl(uuid, version) : undefined;
 }
 
+/** A stable avatar color per player, so a person looks the same everywhere. */
+const avatarTones = 6;
+export const toneOf = (p: Player) => (p.id * 7 + 3) % avatarTones;
+
 /** The picture of a player, or nothing for a player without one. */
 export function Face({ player }: { player?: Player }) {
   const src = usePicture(player);
   // eslint-disable-next-line @next/next/no-img-element
   return src ? <img alt="" src={src} loading="lazy" /> : null;
 }
-/** The name of a player, after the picture if the player has one. */
+/** The name of a player, after the picture or the first letter of the name. */
 export function PlayerName({
   player,
   children,
@@ -43,9 +52,23 @@ export function PlayerName({
   player: Player;
   children?: ReactNode;
 }) {
+  const src = usePicture(player);
   return (
     <span className="player-name">
-      <Face player={player} />
+      {src ? (
+        <Face player={player} />
+      ) : (
+        <i
+          aria-hidden
+          style={
+            {
+              "--tone": `var(--tone-${toneOf(player) + 1})`,
+            } as CSSProperties
+          }
+        >
+          {player.name.slice(0, 1).toUpperCase()}
+        </i>
+      )}
       {children ?? player.name}
     </span>
   );

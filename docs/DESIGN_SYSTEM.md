@@ -73,7 +73,7 @@ The tokens are in `src/app/styles/tokens.css`. `tests/design.test.mjs` checks th
 | Table of statistics | `DataTable` in `ui/table.tsx` | Sorts by column. Rows without a value are always last. The first column is the name. |
 | Select | `TableSelect` in `ui/select.tsx` | Forms, dialogs, the header period and the Home bar use native selects. |
 | Data below a chart | `ChartTable` in `ui/chart-table.tsx` | Every line or bar chart needs it, for keyboard and screen reader users. |
-| Player name or picture | `PlayerName` and `Face` in `avatar.tsx` | Show the picture everywhere that the name shows. |
+| Player name or picture | `PlayerName` and `Face` in `avatar.tsx` | Show the picture everywhere that the name shows. Without a picture, `PlayerName` shows the first letter. |
 
 ## Details
 

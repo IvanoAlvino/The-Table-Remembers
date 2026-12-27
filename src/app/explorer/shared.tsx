@@ -27,7 +27,7 @@ import {
 import type { Game, Player, Play, Library } from "@/domain/preview";
 import type { Target, View } from "../use-navigation";
 import { Art } from "../art";
-import { Face, PlayerName } from "../avatar";
+import { Face, PlayerName, toneOf } from "../avatar";
 import { playResult, winnersOf } from "@/domain/activity";
 import { mission } from "@/domain/contests";
 
@@ -236,9 +236,6 @@ export function initials(name: string) {
     words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)
   ).toUpperCase();
 }
-/** A stable avatar color per player, so a person looks the same everywhere. */
-const avatarTones = 6;
-export const toneOf = (p: Player) => (p.id * 7 + 3) % avatarTones;
 const weekday = (day: string) =>
   new Date(day.slice(0, 10) + "T12:00Z").toLocaleDateString("en-GB", {
     weekday: "short",

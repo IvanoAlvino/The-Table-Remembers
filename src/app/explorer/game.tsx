@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Face } from "../avatar";
+import { Face, toneOf } from "../avatar";
 import {
   CalendarDays,
   Clock3,
@@ -56,7 +56,6 @@ import {
   Switch,
   duration,
   initials,
-  toneOf,
   useExplorer,
 } from "./shared";
 
