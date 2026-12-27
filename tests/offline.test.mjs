@@ -7,7 +7,7 @@ const source = await readFile(
   new URL("../public/sw.js", import.meta.url),
   "utf8",
 );
-const origin = "https://atlas.test";
+const origin = "https://table.test";
 const absolute = (r) => new URL(typeof r === "string" ? r : r.url, origin).href;
 const library = (version, status = 200) =>
   new Response(`<div class="shell" data-version="${version}">`, { status });
@@ -76,6 +76,12 @@ function worker() {
   });
   return {
     net,
+    caches,
+    async activate() {
+      let work;
+      on.activate({ waitUntil: (p) => (work = p) });
+      await work;
+    },
     async send(data) {
       let answer, work;
       on.message({
@@ -271,4 +277,15 @@ test("the server gives one version for the page and the check", { skip: !app }, 
     (await fetch(app + "/sw.js")).headers.get("content-type"),
     /javascript/,
   );
+});
+
+test("a new worker removes the copies with the old app name", async () => {
+  const w = worker();
+  w.serve("aa");
+  await w.send({ type: "sync", version: "aa" });
+  const current = await w.caches.keys();
+  await w.caches.open("atlas-page-1");
+  await w.caches.open("other-app");
+  await w.activate();
+  assert.deepEqual(await w.caches.keys(), [...current, "other-app"]);
 });

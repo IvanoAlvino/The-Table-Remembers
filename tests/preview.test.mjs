@@ -62,7 +62,7 @@ test("database connection safely encodes password delimiters", () => {
   const url = new URL(
     execFileSync(process.execPath, ["scripts/database-url.mjs"], {
       env: {
-        POSTGRES_USER: "bgstats",
+        POSTGRES_USER: "the_table_remembers",
         POSTGRES_PASSWORD: password,
         POSTGRES_DB: "games",
       },

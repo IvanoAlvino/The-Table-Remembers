@@ -1,10 +1,10 @@
 // The service worker. It keeps one copy of the page, with the library in it,
 // and all that the page needs without a connection. The page starts each
 // update with a "sync" message. See docs/DEPLOYMENT.md.
-const PAGE = "atlas-page-1";
-const FILES = "atlas-files-1";
-const DETAILS = "atlas-details-1";
-const IMAGES = "atlas-images-1";
+const PAGE = "table-page-1";
+const FILES = "table-files-1";
+const DETAILS = "table-details-1";
+const IMAGES = "table-images-1";
 const keep = [PAGE, FILES, DETAILS, IMAGES];
 const imageLimit = 400;
 const covers = "https://cf.geekdo-images.com";
@@ -15,7 +15,8 @@ self.addEventListener("activate", (event) =>
   event.waitUntil(
     (async () => {
       for (const name of await caches.keys())
-        if (name.startsWith("atlas-") && !keep.includes(name))
+        // "atlas-" is from the old name of the app.
+        if (/^(table|atlas)-/.test(name) && !keep.includes(name))
           await caches.delete(name);
       await self.clients.claim();
     })(),

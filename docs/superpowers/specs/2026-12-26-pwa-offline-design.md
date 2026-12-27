@@ -4,7 +4,7 @@ Status: approved on 2026-12-26.
 
 ## Intent
 
-Open Game Night Atlas from the home screen as an app, and read the library without a connection. Download the library again only when it changed.
+Open The Table Remembers from the home screen as an app, and read the library without a connection. Download the library again only when it changed.
 
 ## Approaches
 

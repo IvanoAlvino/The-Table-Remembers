@@ -6,7 +6,7 @@ function save(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "game-night-atlas-" + name;
+  link.download = "the-table-remembers-" + name;
   document.body.append(link);
   link.click();
   link.remove();
@@ -69,7 +69,7 @@ export async function pdf(
 ) {
   const { PDFDocument } = await import("pdf-lib");
   const doc = await PDFDocument.create();
-  doc.setTitle("Game Night Atlas · " + name);
+  doc.setTitle("The Table Remembers · " + name);
   for (const [i, page] of pages.entries()) {
     progress("Rendering " + (i + 1) + " of " + pages.length);
     const image = await doc.embedJpg(

@@ -165,7 +165,7 @@ export type Memory = {
   stamp: string;
   find: (kind: Dimension, key: string) => Player | undefined;
 };
-const store = "bg-stats:view:1";
+const store = "the-table-remembers:view:1";
 type Kept = {
   stamp: string;
   view: Partial<View>;

@@ -1,6 +1,6 @@
 // The "Sort by" choice of each list, kept in the browser. A list starts
 // with the order that the user selected last, also after a reload.
-const key = "bg-stats:sort";
+const key = "the-table-remembers:sort";
 
 /** The values of each "Sort by" control. A stored value outside them is ignored. */
 export const sortChoices: Record<string, readonly string[]> = {

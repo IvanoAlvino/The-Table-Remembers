@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Game Night Atlas",
-  "short_name": "Atlas",
+  "name": "The Table Remembers",
+  "short_name": "The Table",
   "description": "Explore your tabletop play history privately.",
   "start_url": "/",
   "scope": "/",

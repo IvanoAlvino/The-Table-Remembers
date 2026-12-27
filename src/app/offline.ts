@@ -41,7 +41,7 @@ export function useOffline() {
   );
 }
 
-const choice = "bg-stats:offline";
+const choice = "the-table-remembers:offline";
 function wanted() {
   try {
     return window.localStorage.getItem(choice) !== "off";

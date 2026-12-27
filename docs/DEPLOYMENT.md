@@ -8,7 +8,7 @@ The app is one Docker Compose stack: `app` (Next.js) and `db` (PostgreSQL 17). D
 ## Portainer
 
 1. Go to **Stacks → Add stack → Repository**.
-2. Set the repository `https://github.com/IvanoAlvino/game-night-atlas`, the reference `refs/heads/main` and the compose path `docker-compose.yml`.
+2. Set the repository `https://github.com/IvanoAlvino/The-Table-Remembers`, the reference `refs/heads/main` and the compose path `docker-compose.yml`.
 3. Set `POSTGRES_PASSWORD` and deploy.
 4. Open `http://<server>:3000`.
 
@@ -32,13 +32,13 @@ Back up the database, then use **Pull and redeploy** in Portainer, or `git pull 
 You can import your plays again from BG Stats. Only the database has the player pictures, dashboards, saved filters, BGG matches, session corrections and BGG rank history.
 
 ```sh
-# Back up. For a different stack name, change bg-stats.
-docker exec bg-stats-db-1 pg_dump -U bgstats -Fc bgstats > bgstats.dump
+# Back up. For a different stack name, change the-table-remembers.
+docker exec the-table-remembers-db-1 pg_dump -U the_table_remembers -Fc the_table_remembers > the-table-remembers.dump
 
 # Restore. This replaces the current data.
-docker stop bg-stats-app-1
-docker exec -i bg-stats-db-1 pg_restore -U bgstats -d bgstats --clean --if-exists < bgstats.dump
-docker start bg-stats-app-1
+docker stop the-table-remembers-app-1
+docker exec -i the-table-remembers-db-1 pg_restore -U the_table_remembers -d the_table_remembers --clean --if-exists < the-table-remembers.dump
+docker start the-table-remembers-app-1
 ```
 
 The backup contains private data. Keep it out of the repository.

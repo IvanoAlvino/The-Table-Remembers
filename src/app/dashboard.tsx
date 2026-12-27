@@ -320,7 +320,7 @@ export default function Dashboard({
         <aside>
           <div className="brand">
             <Logo />
-            <b>Game Night Atlas</b>
+            <b>The Table Remembers</b>
           </div>
           <nav>
             {pages.map(([name, Icon]) => (

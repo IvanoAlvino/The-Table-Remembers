@@ -3,8 +3,8 @@ services:
     image: postgres:17-bookworm
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-bgstats}
-      POSTGRES_USER: ${POSTGRES_USER:-bgstats}
+      POSTGRES_DB: ${POSTGRES_DB:-the_table_remembers}
+      POSTGRES_USER: ${POSTGRES_USER:-the_table_remembers}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a unique POSTGRES_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -21,8 +21,8 @@ services:
       db:
         condition: service_healthy
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-bgstats}
-      POSTGRES_USER: ${POSTGRES_USER:-bgstats}
+      POSTGRES_DB: ${POSTGRES_DB:-the_table_remembers}
+      POSTGRES_USER: ${POSTGRES_USER:-the_table_remembers}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a unique POSTGRES_PASSWORD}
       TZ: ${TZ:-Europe/Rome}
       BGG_ENABLED: ${BGG_ENABLED:-false}

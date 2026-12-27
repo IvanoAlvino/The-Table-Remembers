@@ -16,10 +16,10 @@ import "./ui/ui.css";
 import "./mobile.css";
 
 export const metadata = {
-  title: "Game Night Atlas · Board game dashboard",
+  title: "The Table Remembers · Board game dashboard",
   description: "Explore your tabletop play history privately.",
   // An iPhone uses these when the app opens from the home screen.
-  appleWebApp: { capable: true, title: "Atlas", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "The Table", statusBarStyle: "default" },
   robots: { index: false, follow: false },
 };
 // The page also uses the area below the bars of the phone. The CSS keeps the
