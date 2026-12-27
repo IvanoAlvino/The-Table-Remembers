@@ -877,7 +877,13 @@ function ResultsCard({ plays, game }: { plays: Play[]; game: Game }) {
         {initials(p.player.name)}
         <Face player={p.player} />
       </i>
-      <LinkTo kind="players" item={p.player} />
+      {/* Not LinkTo: it adds the picture a second time. */}
+      <button
+        className="link entity"
+        onClick={() => open({ kind: "players", item: p.player })}
+      >
+        {p.player.name}
+      </button>
     </span>
   );
   const chip = (role: string) => (
